@@ -1,6 +1,5 @@
-
 import React, { useEffect, useMemo, useState } from "react";
-
+import Alert from "../../../../../../components/Aleartmessage";
 import {
     Calculator,
     Building2,
@@ -232,8 +231,17 @@ const [savingFlatDetails, setSavingFlatDetails] = useState(false);
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
 
-    const [error, setError] = useState("");
-    const [success, setSuccess] = useState("");
+    // Reuse the same alert component and theme as Security Registration.
+    const [alertOpen, setAlertOpen] = useState(false);
+    const [alertType, setAlertType] = useState<"success" | "error">("success");
+    const [alertMessage, setAlertMessage] = useState("");
+
+    const showAlert = (type: "success" | "error", message: string) => {
+        setAlertType(type);
+        setAlertMessage(message);
+        setAlertOpen(true);
+    };
+
 
     const [savingBhkIndex, setSavingBhkIndex] =
         useState<number | null>(null);
@@ -274,7 +282,7 @@ const [asOfDate, setAsOfDate] = useState(getTodayLocalDate());
     const loadSettings = async () => {
         try {
             setLoading(true);
-            setError("");
+            
 
             // Load configuration and flats independently.
             const [configResult, flatsResult] =
@@ -564,11 +572,9 @@ late_rules: normalizedLateRules,
                 err?.response?.data || err
             );
 
-            setError(
-                err?.response?.data?.message ||
+            showAlert("error", err?.response?.data?.message ||
                 err?.message ||
-                "Unable to load maintenance settings."
-            );
+                "Unable to load maintenance settings.");
 
         } finally {
             setLoading(false);
@@ -586,13 +592,11 @@ late_rules: normalizedLateRules,
     const handleSave = async () => {
         try {
             setSaving(true);
-            setError("");
-            setSuccess("");
+            
+            
 
             if (!settings.effective_from) {
-                setError(
-                    "Please select the maintenance effective date."
-                );
+                showAlert("error", "Please select the maintenance effective date.");
                 setActiveSection("base");
                 return;
             }
@@ -601,9 +605,7 @@ late_rules: normalizedLateRules,
                 settings.fixed_monthly_amount === "" ||
                 Number(settings.fixed_monthly_amount) <= 0
             ) {
-                setError(
-                    "Please enter the compulsory monthly flat amount for every flat."
-                );
+                showAlert("error", "Please enter the compulsory monthly flat amount for every flat.");
                 setActiveSection("base");
                 return;
             }
@@ -615,9 +617,7 @@ late_rules: normalizedLateRules,
                     Number(settings.rate_per_sqft) <= 0
                 )
             ) {
-                setError(
-                    "Please enter a valid rate per Sq.ft."
-                );
+                showAlert("error", "Please enter a valid rate per Sq.ft.");
                 setActiveSection("base");
                 return;
             }
@@ -626,25 +626,19 @@ late_rules: normalizedLateRules,
                 settings.calculation_method === "bhk" &&
                 settings.bhk_rates.length === 0
             ) {
-                setError(
-                    "Please add at least one BHK rate."
-                );
+                showAlert("error", "Please add at least one BHK rate.");
                 setActiveSection("bhk");
                 return;
             }
 
             await saveMaintenanceSettings(settings);
 
-            setSuccess(
-                "Maintenance configuration saved successfully."
-            );
+            showAlert("success", "Maintenance configuration saved successfully.");
 
         } catch (err: any) {
-            setError(
-                err?.response?.data?.message ||
+            showAlert("error", err?.response?.data?.message ||
                 err?.message ||
-                "Unable to save maintenance configuration."
-            );
+                "Unable to save maintenance configuration.");
 
         } finally {
             setSaving(false);
@@ -660,16 +654,12 @@ late_rules: normalizedLateRules,
         index: number
     ) => {
         if (settings.calculation_method !== "bhk") {
-            setError(
-                "Select Per BHK as the calculation method before saving BHK rates."
-            );
+            showAlert("error", "Select Per BHK as the calculation method before saving BHK rates.");
             return;
         }
 
         if (!settings.effective_from) {
-            setError(
-                "Please select Effective From in Base Charges before saving BHK rates."
-            );
+            showAlert("error", "Please select Effective From in Base Charges before saving BHK rates.");
             setActiveSection("base");
             return;
         }
@@ -679,16 +669,14 @@ late_rules: normalizedLateRules,
             rate.monthly_amount === "" ||
             Number(rate.monthly_amount) <= 0
         ) {
-            setError(
-                "Enter a BHK type and a valid monthly amount."
-            );
+            showAlert("error", "Enter a BHK type and a valid monthly amount.");
             return;
         }
 
         try {
             setSavingBhkIndex(index);
-            setError("");
-            setSuccess("");
+            
+            
 
             // Backend requires effective_from when saving a BHK rate.
             const response = await saveBhkRate({
@@ -699,17 +687,13 @@ late_rules: normalizedLateRules,
             const result: any = response?.data ?? response;
 
             if (result?.success !== false) {
-                setSuccess(
-                    `${rate.bhk_type} rate saved successfully.`
-                );
+                showAlert("success", `${rate.bhk_type} rate saved successfully.`);
 
                 await loadSettings();
 
             } else {
-                setError(
-                    result?.message ||
-                    "Unable to save BHK rate."
-                );
+                showAlert("error", result?.message ||
+                    "Unable to save BHK rate.");
             }
 
         } catch (err: any) {
@@ -718,11 +702,9 @@ late_rules: normalizedLateRules,
                 err?.response?.data || err?.message
             );
 
-            setError(
-                err?.response?.data?.message ||
+            showAlert("error", err?.response?.data?.message ||
                 err?.message ||
-                "Unable to save BHK rate."
-            );
+                "Unable to save BHK rate.");
 
         } finally {
             setSavingBhkIndex(null);
@@ -845,6 +827,32 @@ const updateSpecialCharge = (
     updateSettings("special_charges", updated);
 };
 
+// const updateSpecialChargeMonths = (
+//     index: number,
+//     month: number
+// ) => {
+//     const updated = [...settings.special_charges];
+//     const current = updated[index];
+
+//     const selectedMonths = parsePayableMonths(
+//         current.payable_months
+//     );
+
+//     const nextMonths = selectedMonths.includes(month)
+//         ? selectedMonths.filter((m) => m !== month)
+//         : [...selectedMonths, month];
+
+//     nextMonths.sort((a, b) => a - b);
+
+//     updated[index] = {
+//         ...current,
+//         payable_months: nextMonths.join(","),
+//         effective_from: getAutomaticEffectiveFrom(nextMonths),
+//     };
+
+//     updateSettings("special_charges", updated);
+// };
+
 const updateSpecialChargeMonths = (
     index: number,
     month: number
@@ -852,15 +860,28 @@ const updateSpecialChargeMonths = (
     const updated = [...settings.special_charges];
     const current = updated[index];
 
-    const selectedMonths = parsePayableMonths(
-        current.payable_months
+    let nextMonths: number[];
+
+    if (current.frequency === "quarterly") {
+        // Quarterly: select every 3 months from the chosen starting month.
+        // Example: selecting April -> April, July, October, January.
+        nextMonths = Array.from({ length: 4 }, (_, i) =>
+            ((month - 1 + i * 3) % 12) + 1
+        );
+    } else {
+        // Existing behavior for other frequencies
+        const selectedMonths = parsePayableMonths(
+            current.payable_months
+        );
+
+        nextMonths = selectedMonths.includes(month)
+            ? selectedMonths.filter((m) => m !== month)
+            : [...selectedMonths, month];
+    }
+
+    nextMonths = [...new Set(nextMonths)].sort(
+        (a, b) => a - b
     );
-
-    const nextMonths = selectedMonths.includes(month)
-        ? selectedMonths.filter((m) => m !== month)
-        : [...selectedMonths, month];
-
-    nextMonths.sort((a, b) => a - b);
 
     updated[index] = {
         ...current,
@@ -913,12 +934,12 @@ const updateSpecialChargeMonths = (
 
     const handleSaveFlatDetails = async () => {
     if (!selectedUnit) {
-        setError("Please select an apartment flat.");
+        showAlert("error", "Please select an apartment flat.");
         return;
     }
 
     if (!flatBhkType.trim()) {
-        setError("Please enter the BHK type for this flat.");
+        showAlert("error", "Please enter the BHK type for this flat.");
         return;
     }
 
@@ -929,14 +950,14 @@ const updateSpecialChargeMonths = (
         !Number.isFinite(area) ||
         area <= 0
     ) {
-        setError("Please enter a valid flat area greater than zero.");
+        showAlert("error", "Please enter a valid flat area greater than zero.");
         return;
     }
 
     try {
         setSavingFlatDetails(true);
-        setError("");
-        setSuccess("");
+        
+        
         setPreview(null);
 
         const response = await updateFlatDetails(
@@ -974,9 +995,7 @@ const updateSpecialChargeMonths = (
             )
         );
 
-        setSuccess(
-            `Flat ${selectedUnit.flat_number} details saved successfully.`
-        );
+        showAlert("success", `Flat ${selectedUnit.flat_number} details saved successfully.`);
 
     } catch (err: any) {
         console.error(
@@ -984,11 +1003,9 @@ const updateSpecialChargeMonths = (
             err?.response?.data || err
         );
 
-        setError(
-            err?.response?.data?.message ||
+        showAlert("error", err?.response?.data?.message ||
             err?.message ||
-            "Unable to save flat details."
-        );
+            "Unable to save flat details.");
 
     } finally {
         setSavingFlatDetails(false);
@@ -1000,15 +1017,13 @@ const updateSpecialChargeMonths = (
 
     const runPreview = async () => {
         if (!selectedFlatId) {
-            setError(
-                "Please select an apartment flat first."
-            );
+            showAlert("error", "Please select an apartment flat first.");
             return;
         }
 
 
         if (!selectedUnit) {
-    setError("Selected apartment flat was not found.");
+    showAlert("error", "Selected apartment flat was not found.");
     return;
 }
 
@@ -1016,9 +1031,7 @@ if (
     settings.calculation_method === "bhk" &&
     !selectedUnit.bhk_type?.trim()
 ) {
-    setError(
-        "BHK type is missing. Please update and save Flat Details before calculating maintenance."
-    );
+    showAlert("error", "BHK type is missing. Please update and save Flat Details before calculating maintenance.");
     return;
 }
 
@@ -1026,29 +1039,25 @@ if (
     settings.calculation_method === "area" &&
     Number(selectedUnit.area_sqft || 0) <= 0
 ) {
-    setError(
-        "Flat area is missing. Please update and save Flat Details before calculating maintenance."
-    );
+    showAlert("error", "Flat area is missing. Please update and save Flat Details before calculating maintenance.");
     return;
 }
         if (!billingMonth) {
-            setError(
-                "Please select a billing month."
-            );
+            showAlert("error", "Please select a billing month.");
             return;
         }
 
 
 if (!asOfDate) {
-    setError("Please select the date for late fee calculation.");
+    showAlert("error", "Please select the date for late fee calculation.");
     return;
 }
 
 
         try {
             setPreviewLoading(true);
-            setError("");
-            setSuccess("");
+            
+            
             setPreview(null);
 
             const response = await getMaintenancePreview(
@@ -1065,9 +1074,7 @@ if (!asOfDate) {
                 !Array.isArray(data.bills) ||
                 data.bills.length === 0
             ) {
-                setError(
-                    "No maintenance preview is available for the selected flat."
-                );
+                showAlert("error", "No maintenance preview is available for the selected flat.");
                 return;
             }
 
@@ -1079,10 +1086,8 @@ if (!asOfDate) {
                 err?.response?.data || err
             );
 
-            setError(
-                err?.response?.data?.message ||
-                "Unable to calculate maintenance preview."
-            );
+            showAlert("error", err?.response?.data?.message ||
+                "Unable to calculate maintenance preview.");
 
         } finally {
             setPreviewLoading(false);
@@ -1179,6 +1184,14 @@ if (!asOfDate) {
 
     return (
         <div className="min-h-full bg-slate-50 p-3 sm:p-5 lg:p-7">
+            {alertOpen && (
+                <Alert
+                    type={alertType}
+                    message={alertMessage}
+                    onClose={() => setAlertOpen(false)}
+                />
+            )}
+
             <div className="mx-auto max-w-7xl space-y-6">
 
                 {/* PAGE HEADER */}
@@ -1201,7 +1214,9 @@ if (!asOfDate) {
                         </p>
                     </div>
 
-                    <button
+
+                </div>
+{/*                    <button
                         type="button"
                         onClick={handleSave}
                         disabled={saving}
@@ -1219,26 +1234,8 @@ if (!asOfDate) {
                         {saving
                             ? "Saving..."
                             : "Save Configuration"}
-                    </button>
-                </div>
-
-                {/* ERROR MESSAGE */}
-
-                {error && (
-                    <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-                        {error}
-                    </div>
-                )}
-
-                {/* SUCCESS MESSAGE */}
-
-                {success && (
-                    <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
-                        {success}
-                    </div>
-                )}
-
-                {/* SECTION NAVIGATION */}
+                    </button>  */}
+{/* SECTION NAVIGATION */}
 
                 <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white p-2 shadow-sm">
                     <div className="flex min-w-max gap-2">
@@ -1248,8 +1245,8 @@ if (!asOfDate) {
                                 type="button"
                                 onClick={() => {
                                     setActiveSection(section.key);
-                                    setError("");
-                                    setSuccess("");
+                                    
+                                    
                                 }}
                                 disabled={
                                     section.key === "bhk" &&
@@ -1960,7 +1957,7 @@ if (!asOfDate) {
     </p>
 </Field>
 
-                                            <div className="flex items-end">
+                                            {/* <div className="flex items-end">
                                                 <RemoveButton
                                                     onClick={() =>
                                                         updateSettings(
@@ -1972,7 +1969,20 @@ if (!asOfDate) {
                                                         )
                                                     }
                                                 />
-                                            </div>
+                                            </div> */}
+
+                                            <div className="col-span-full flex justify-end border-t border-slate-200 pt-3">
+    <RemoveButton
+        onClick={() =>
+            updateSettings(
+                "special_charges",
+                settings.special_charges.filter(
+                    (_, i) => i !== index
+                )
+            )
+        }
+    />
+</div>
                                         </div>
                                     )
                                 )}
@@ -2274,7 +2284,7 @@ if (!asOfDate) {
                                     onChange={(e) => {
                                         setSelectedFlatId(e.target.value);
                                         setPreview(null);
-                                        setError("");
+                                        
                                     }}
                                 >
                                     <option value="">
@@ -2314,7 +2324,7 @@ if (!asOfDate) {
                                     onChange={(e) => {
                                         setBillingMonth(e.target.value);
                                         setPreview(null);
-                                        setError("");
+                                        
                                     }}
                                 />
                             </Field>
@@ -2329,7 +2339,7 @@ if (!asOfDate) {
         onChange={(e) => {
             setAsOfDate(e.target.value);
             setPreview(null);
-            setError("");
+            
         }}
     />
 
