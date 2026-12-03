@@ -6179,10 +6179,12 @@ console.log(
 
                 calculation_method: calculationMethod,
 
-                effective_from: data.effective_from
-                    ? String(data.effective_from).slice(0, 10)
-                    : "",
-
+                // effective_from: data.effective_from
+                //     ? String(data.effective_from).slice(0, 10)
+                //     : "",
+effective_from: data.effective_from
+    ? `${String(data.effective_from).slice(0, 7)}-01`
+    : "",
                 description: data.description ?? "",
 
                 rate_per_sqft:
@@ -6289,6 +6291,18 @@ late_rules: normalizedLateRules,
                 setActiveSection("base");
                 return;
             }
+
+            if (
+    settings.effective_from &&
+    !/^\d{4}-\d{2}-01$/.test(settings.effective_from)
+) {
+    showAlert(
+        "error",
+        "Maintenance effective date must be the 1st day of a month."
+    );
+    setActiveSection("base");
+    return;
+}
 
             if (
                 settings.fixed_monthly_amount === "" ||
@@ -7139,7 +7153,7 @@ const previewFloorRule = useMemo(() => {
                             </h3>
 
                             <div className="grid gap-5 md:grid-cols-2">
-                                <Field label="Effective From">
+                                {/* <Field label="Effective From">
                                     <input
                                         type="date"
                                         className={inputClass}
@@ -7151,7 +7165,34 @@ const previewFloorRule = useMemo(() => {
                                             )
                                         }
                                     />
-                                </Field>
+                                </Field> */}
+
+<Field label="Effective From">
+    <input
+        type="month"
+        className={inputClass}
+        value={
+            settings.effective_from
+                ? settings.effective_from.slice(0, 7)
+                : ""
+        }
+        onChange={(e) => {
+            const selectedMonth = e.target.value;
+
+            updateSettings(
+                "effective_from",
+                selectedMonth
+                    ? `${selectedMonth}-01`
+                    : ""
+            );
+        }}
+    />
+    <p className="mt-1.5 text-xs text-slate-500">
+        Select the month from which the maintenance
+        charges will become effective. The effective
+        date will always be the 1st of the selected month.
+    </p>
+</Field>
 
                                 <div className="md:col-span-2">
                                     <Field label="Description">
@@ -7971,9 +8012,14 @@ const previewFloorRule = useMemo(() => {
                         )
                     }
                 />
+                            <p className="mt-1 text-xs text-slate-500">
+    Select a date from the 11th day of the month onwards.
+    Dates before the 11th are not applicable for late payment rules.
+</p>
             </Field>
 
-            <Field label="Effective To (Optional)">
+
+            {/* <Field label="Effective To (Optional)">
                 <input
                     type="date"
                     className={inputClass}
@@ -7986,7 +8032,7 @@ const previewFloorRule = useMemo(() => {
                         )
                     }
                 />
-            </Field>
+            </Field> */}
         </div>
 
         <p className="mt-3 text-xs text-slate-500">
@@ -8081,10 +8127,15 @@ const previewFloorRule = useMemo(() => {
         }}
     />
 
-    <p className="mt-1 text-xs text-slate-500">
+    {/* <p className="mt-1 text-xs text-slate-500">
         Select the date up to which overdue days and late payment fees
         should be calculated. Defaults to today.
-    </p>
+    </p> */}
+
+    <p className="mt-1 text-xs text-slate-500">
+    Select the date from the 11th day of the month onwards
+    to calculate overdue days and late payment fees.
+</p>
 </Field>
 
                             {/* CALCULATE BUTTON */}
@@ -8370,9 +8421,9 @@ const previewFloorRule = useMemo(() => {
                                                     <p className="text-sm text-slate-500">
                                                         Applicable Range: Floor {(preview as any).floor_from ?? previewFloorRule?.floor_from ?? "N/A"} – Floor {(preview as any).floor_to ?? previewFloorRule?.floor_to ?? "N/A"}
                                                     </p>
-                                                    <p className="text-sm text-slate-500">
+                                                    {/* <p className="text-sm text-slate-500">
                                                         Applicable For: {(preview as any).floor_charge_applicable_units ?? previewFloorRule?.applicable_units ?? "All"}
-                                                    </p>
+                                                    </p> */}
                                                 </>
                                             ) : (
                                                 <p className="mt-1 text-sm text-slate-500">No floor charge applicable to this flat.</p>
@@ -8382,9 +8433,12 @@ const previewFloorRule = useMemo(() => {
                                     </div>
 
                                     <AmountRow
-                                        label="Special Charges"
+                                        label=""
                                         amount={preview.special_charges}
                                     />
+
+                              <p className="font-medium text-slate-700">Special Charges</p>
+
 
 {/* INDIVIDUAL SPECIAL CHARGES */}
 <div className="rounded-lg border border-amber-200 bg-amber-50/50 p-4">
@@ -8440,13 +8494,13 @@ const previewFloorRule = useMemo(() => {
                                             {(preview as any).late_fee_details ? (
                                                 <>
                                                     <p className="mt-1 text-sm text-slate-500">Maintenance Due Date: {formatPreviewDate((preview as any).late_fee_details.due_date)}</p>
-                                                    <p className="text-sm text-slate-500">Grace Period: {(preview as any).late_fee_details.grace_days ?? 0} days</p>
+                                                    {/* <p className="text-sm text-slate-500">Grace Period: {(preview as any).late_fee_details.grace_days ?? 0} days</p> */}
                                                     <p className="text-sm text-slate-500">Late Fee Applicable From: {formatPreviewDate((preview as any).late_fee_details.late_fee_applicable_from)}</p>
                                                     <p className="text-sm text-slate-500">Preview Date: {formatPreviewDate(asOfDate)}</p>
                                                     {(preview as any).late_fee_details.status && (
                                                         <p className="mt-1 text-xs font-medium text-blue-700">{String((preview as any).late_fee_details.status).replace(/_/g, " ").toUpperCase()}</p>
                                                     )}
-                                                    {(preview as any).late_fee_details.matched_rule && (
+                                                    {/* {(preview as any).late_fee_details.matched_rule && (
                                                         <div className="mt-2 rounded-md bg-slate-50 p-2">
                                                             <p className="text-xs font-medium text-slate-600">Applicable Late Fee Rule</p>
                                                             <p className="text-xs text-slate-500">Overdue Days: {(preview as any).late_fee_details.matched_rule.delay_from_days} – {(preview as any).late_fee_details.matched_rule.delay_to_days}</p>
@@ -8456,7 +8510,7 @@ const previewFloorRule = useMemo(() => {
                                                                 <p className="text-xs text-slate-500">Rule Effective From: {formatPreviewDate((preview as any).late_fee_details.matched_rule.effective_from)}</p>
                                                             )}
                                                         </div>
-                                                    )}
+                                                    )} */}
                                                 </>
                                             ) : (
                                                 <p className="mt-1 text-sm text-slate-500">Late fee calculation details are not available from the preview API yet.</p>
