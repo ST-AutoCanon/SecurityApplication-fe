@@ -12678,6 +12678,22 @@ import {
 
 const API = String(import.meta.env.VITE_BACKEND_URL);
 
+function resolveCampaignUploadUrl(url: string): string {
+  if (!url) return url;
+
+  const backendUrl = new URL(API);
+  const assetUrl = new URL(url, backendUrl);
+  const uploadPath = assetUrl.pathname.match(/^\/(?:api\/)?uploads\/(.+)$/i);
+
+  
+  if (!uploadPath) return url;
+
+  return new URL(
+    `/api/uploads/${uploadPath[1]}${assetUrl.search}${assetUrl.hash}`,
+    backendUrl.origin,
+  ).toString();
+}
+
 // ===================== ALERT MODAL =====================
 type AlertType = "success" | "warning" | "error";
 
@@ -12924,7 +12940,7 @@ function apiBlockToUi(row: {
     serverId: row.id,
     type: row.blockType as BlockType,
     content: c.text ?? "",
-    url: c.url ?? "",
+    url: resolveCampaignUploadUrl(c.url ?? ""),
     documentName: c.documentName ?? "",
     buttonText: c.buttonText ?? "",
     buttonLink: c.buttonLink ?? "",
@@ -12953,7 +12969,7 @@ async function uploadImageFile(file: File): Promise<string> {
   if (!res.data?.success || !res.data?.url) {
     throw new Error(res.data?.message || "Upload failed");
   }
-  return res.data.url as string;
+  return resolveCampaignUploadUrl(res.data.url as string);
 }
 
 async function uploadDocumentFile(file: File): Promise<string> {
@@ -12968,7 +12984,7 @@ async function uploadDocumentFile(file: File): Promise<string> {
   if (!res.data?.success || !res.data?.url) {
     throw new Error(res.data?.message || "Document upload failed");
   }
-  return res.data.url as string;
+  return resolveCampaignUploadUrl(res.data.url as string);
 }
 
 function isImageFile(file: File) {
