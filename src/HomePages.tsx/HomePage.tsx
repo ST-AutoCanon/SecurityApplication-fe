@@ -78,57 +78,77 @@ export default function Home() {
   return (
     <div className="bg-[#020b3d] text-white min-h-screen">
       {/* ================= HERO ================= */}
-      <Swiper
+      {/* <Swiper
         modules={[Pagination, Navigation, Autoplay]}
         navigation
         pagination={{ clickable: true }}
         autoplay={{ delay: 4000, disableOnInteraction: false }}
         loop
-      >
+      > */}
+        <Swiper
+  className="pi-home-swiper"
+  modules={[Pagination, Navigation, Autoplay]}
+  navigation
+  pagination={{ clickable: true }}
+  autoplay={{ delay: 4000, disableOnInteraction: false }}
+  loop
+>
         {slides.map((slide, index) => (
           <SwiperSlide key={index}>
-            <section className="min-h-[80vh] sm:min-h-[85vh] lg:min-h-[88vh] flex items-center py-10 sm:py-16 lg:py-0">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+            {/* <section className="min-h-[80vh] sm:min-h-[85vh] lg:min-h-[88vh] flex items-center py-10 sm:py-16 lg:py-0"> */}
+            
+            <section className="pi-home-hero flex items-center">
+              {/* <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 lg:gap-12 items-center"> */}
+               
+               <div className="pi-home-grid max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid items-center">
+
                 {/* LEFT */}
-                <div>
-                  <div className="inline-flex items-center gap-3 bg-blue-600/20 border border-blue-500 px-4 py-2 sm:px-5 sm:py-3 rounded-full text-cyan-300 mb-5 sm:mb-6 text-sm sm:text-base">
-                    {slide.icon}
-                    <span className="font-semibold">Smart Entry Platform</span>
-                  </div>
+<div className="pi-home-content flex flex-col items-start">
+  {/* ICON BADGE */}
+  <div className="inline-flex items-center gap-3 bg-blue-600/20 border border-blue-500 px-4 py-2 rounded-full text-cyan-300 mb-5 text-sm">
+    {slide.icon}
+    <span className="font-semibold">Smart Entry Platform</span>
+  </div>
 
-                  <h1 className="text-3xl sm:text-4xl lg:text-6xl font-black leading-tight">
-                    {slide.title}
-                  </h1>
+  {/* TITLE */}
+  <h1 className="pi-home-title text-3xl sm:text-4xl lg:text-6xl font-black leading-tight">
+    {slide.title}
+  </h1>
 
-                  <p className="mt-4 sm:mt-6 text-sm sm:text-base lg:text-lg text-gray-300 leading-6 sm:leading-8">
-                    {slide.subtitle}
-                  </p>
+  {/* DESCRIPTION */}
+  <p className="pi-home-subtitle mt-4 text-sm sm:text-base lg:text-lg text-gray-300 leading-6 sm:leading-8">
+    {slide.subtitle}
+  </p>
 
-                  <div className="mt-6 sm:mt-10 flex flex-col sm:flex-row gap-4 sm:gap-5">
-                    <button
-                      onClick={() => navigate(slide.route)}
-                      className="px-6 sm:px-8 py-3 sm:py-4 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 font-semibold shadow-xl w-full sm:w-auto"
-                    >
-                      {slide.button}
-                    </button>
+  {/* BUTTONS */}
+  <div className="pi-home-actions mt-8 flex flex-row flex-wrap items-center gap-4">
+    <button
+      type="button"
+      onClick={() => navigate(slide.route)}
+      className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 font-semibold shadow-xl"
+    >
+      {slide.button}
+    </button>
 
-                    <button className="border border-white/30 px-6 sm:px-8 py-3 sm:py-4 rounded-xl w-full sm:w-auto">
-                      Learn More
-                    </button>
-                  </div>
+    <button
+      type="button"
+      onClick={() => navigate(slide.route)}
+      className="inline-flex items-center justify-center border border-white/30 px-6 py-3 rounded-xl font-semibold hover:bg-white/10"
+    >
+      Learn More
+    </button>
+  </div>
+</div>
+
+{/* RIGHT IMAGE */}
+<div className="pi-home-image-wrapper relative">
+  <img
+    src={slide.image}
+    className="pi-home-image rounded-2xl shadow-2xl w-full object-cover"
+    alt={slide.title}
+  />
+</div>
                 </div>
-
-                {/* RIGHT */}
-                {/* <div> */}
-                <div className="relative">
-
-                  <img
-                    src={slide.image}
-                    className="rounded-2xl sm:rounded-3xl shadow-2xl w-full h-[200px] sm:h-[300px] lg:h-[480px] object-cover"
-                    alt="slide"
-                  />
-                </div>
-              </div>
             </section>
           </SwiperSlide>
         ))}

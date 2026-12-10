@@ -33,7 +33,8 @@ useEffect(() => {
     <>
       {/* HEADER */}
       <header className="w-full bg-[#020b3d] fixed top-0 left-0 z-50 shadow-lg">
-        <nav className="max-w-[1400px] mx-auto h-[70px] sm:h-[78px] px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        {/* <nav className="max-w-[1400px] mx-auto h-[70px] sm:h-[78px] px-4 sm:px-6 lg:px-8 flex items-center justify-between"> */}
+        <nav className="max-w-[1400px] mx-auto h-[70px] px-4 sm:px-5 lg:px-8 flex items-center justify-between">
           {/* LOGO */}
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-white flex items-center justify-center shadow-lg">
@@ -181,8 +182,8 @@ useEffect(() => {
         )}
       </header>
 
-      <div className="h-[70px] sm:h-[78px]" />
-
+      {/* <div className="h-[70px] sm:h-[78px]" /> */}
+<div className="h-[70px]" />
 
     </>
   );
