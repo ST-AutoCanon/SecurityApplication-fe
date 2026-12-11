@@ -13,11 +13,16 @@ useEffect(() => {
   document.body.style.overflow = isOpen ? "hidden" : "auto";
 }, [isOpen]);
   
-  const navClass = ({ isActive }) =>
-    isActive
-      ? "bg-gradient-to-r from-blue-600 to-blue-500 text-white px-5 py-2 rounded-full text-sm font-medium shadow-lg"
-      : "text-white text-sm font-medium hover:text-blue-300 transition px-2 py-2";
+  // const navClass = ({ isActive }) =>
+  //   isActive
+  //     ? "bg-gradient-to-r from-blue-600 to-blue-500 text-white px-5 py-2 rounded-full text-sm font-medium shadow-lg"
+  //     : "text-white text-sm font-medium hover:text-blue-300 transition px-2 py-2";
 
+  const navClass = ({ isActive }) =>
+  isActive
+    ? "bg-gradient-to-r from-blue-600 to-blue-500 text-white px-3 py-2 rounded-full text-sm font-medium shadow-lg whitespace-nowrap"
+    : "text-white text-sm font-medium hover:text-blue-300 transition px-2 py-2 whitespace-nowrap";
+    
   const closeMenus = () => {
     setIsOpen(false);
     setShowServices(false);
@@ -36,7 +41,8 @@ useEffect(() => {
         {/* <nav className="max-w-[1400px] mx-auto h-[70px] sm:h-[78px] px-4 sm:px-6 lg:px-8 flex items-center justify-between"> */}
         <nav className="max-w-[1400px] mx-auto h-[70px] px-4 sm:px-5 lg:px-8 flex items-center justify-between">
           {/* LOGO */}
-          <div className="flex items-center gap-3">
+          {/* <div className="flex items-center gap-3"> */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-white flex items-center justify-center shadow-lg">
               <ShieldCheck size={24} className="text-blue-600" />
             </div>
@@ -52,7 +58,8 @@ useEffect(() => {
           </div>
 
           {/* DESKTOP MENU */}
-          <div className="hidden lg:flex items-center gap-6">
+          {/* <div className="hidden lg:flex items-center gap-6"> */}
+          <div className="hidden min-[1150px]:flex items-center gap-3 xl:gap-5 whitespace-nowrap">
             <NavLink to="/" className={navClass}>
               Home
             </NavLink>
@@ -97,7 +104,8 @@ useEffect(() => {
           </div>
 
           {/* RIGHT */}
-          <div className="hidden lg:flex items-center gap-4">
+          {/* <div className="hidden lg:flex items-center gap-4"> */}
+          <div className="hidden min-[1150px]:flex items-center gap-3 shrink-0">
             {/* <button className="flex items-center gap-2 text-white text-sm">
               <Globe size={18} />
               English
@@ -115,7 +123,8 @@ useEffect(() => {
 
           {/* MOBILE MENU BUTTON */}
           <button
-            className="lg:hidden text-white"
+            // className="lg:hidden text-white"
+            className="min-[1150px]:hidden text-white"
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? <X size={28} /> : <Menu size={28} />}
@@ -124,8 +133,9 @@ useEffect(() => {
 
         {/* MOBILE MENU */}
         {isOpen && (
-          <div className="lg:hidden fixed top-[70px] left-0 w-full bg-[#020b3d] border-t border-blue-900 z-40">
-            <div className="flex flex-col px-6 py-6 space-y-3">
+          // <div className="lg:hidden fixed top-[70px] left-0 w-full bg-[#020b3d] border-t border-blue-900 z-40">
+           <div className="min-[1150px]:hidden fixed top-[70px] left-0 w-full bg-[#020b3d] border-t border-blue-900 z-40">
+           <div className="flex flex-col px-6 py-6 space-y-3">
               <NavLink to="/" onClick={closeMenus} className="text-white py-2">
                 Home
               </NavLink>
