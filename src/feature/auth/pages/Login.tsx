@@ -219,6 +219,7 @@ import { useAuth } from "../hooks/useAuth";
 import { jwtDecode } from "jwt-decode";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, ShieldCheck, Building2, DoorOpen, X } from "lucide-react";
+import "../../../styles/raspberryPiLogin.css";
 
 interface LoginPageProps {
   onSuccess?: () => void;
@@ -756,8 +757,9 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
       ====================================================== */}
 
       {!showGatePopup && (
-        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-[100]">
-          <div className="w-full max-w-md bg-[#020b3d] p-2 rounded-3xl relative">
+        // <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-[100]">
+         <div className="login-page fixed inset-0 bg-black/70 flex items-center justify-center z-[100]">
+         <div className="w-full max-w-md bg-[#020b3d] p-2 rounded-3xl relative">
             {/* Close */}
             <button
               onClick={() => navigate("/")}
@@ -766,9 +768,11 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
               <X size={20} />
             </button>
 
-            <div className="bg-white/10 backdrop-blur-xl border rounded-3xl p-6 text-white">
+            {/* <div className="bg-white/10 backdrop-blur-xl border rounded-3xl p-6 text-white"> */}
+<div className="login-card bg-white/10 backdrop-blur-xl border rounded-3xl p-6 text-white">
               {/* HEADER */}
-              <div className="text-center mb-6">
+              {/* <div className="text-center mb-6"> */}
+              <div className="login-header text-center mb-6">
                 <div className="flex justify-center mb-3">
                   <div className="w-12 h-12 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 flex items-center justify-center">
                     <ShieldCheck size={22} />
@@ -782,7 +786,8 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
+              {/* <form onSubmit={handleSubmit} className="space-y-4"> */}
+              <form onSubmit={handleSubmit} className="login-form space-y-4">
                 {/* ORGANIZATION */}
                 <div>
                   <label className="text-xs text-gray-300 flex items-center gap-1 mb-1">
@@ -892,8 +897,10 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
       ====================================================== */}
 
       {showGatePopup && (
-        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-[200]">
-          <div className="w-full max-w-md bg-[#020b3d] p-2 rounded-3xl relative">
+        // <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-[200]">
+        <div className="login-page gate-page fixed inset-0 bg-black/80 flex items-center justify-center z-[200]">  
+        {/* <div className="w-full max-w-md bg-[#020b3d] p-2 rounded-3xl relative"> */}
+           <div className="login-shell w-full max-w-md bg-[#020b3d] p-2 rounded-3xl relative">
             {/* Close */}
             <button
               onClick={handleCloseGatePopup}
@@ -903,9 +910,11 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
               <X size={20} />
             </button>
 
-            <div className="bg-white/10 backdrop-blur-xl border rounded-3xl p-6 text-white">
+            {/* <div className="bg-white/10 backdrop-blur-xl border rounded-3xl p-6 text-white"> */}
+            <div className="login-card bg-white/10 backdrop-blur-xl border rounded-3xl p-6 text-white">
               {/* HEADER */}
-              <div className="text-center mb-6">
+              {/* <div className="text-center mb-6"> */}
+              <div className="login-header text-center mb-6">
                 <div className="flex justify-center mb-3">
                   <div className="w-12 h-12 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 flex items-center justify-center">
                     <DoorOpen size={22} />
