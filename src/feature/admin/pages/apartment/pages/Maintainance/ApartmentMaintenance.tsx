@@ -198,12 +198,21 @@ const createSpecialCharge = (): SpecialCharge => {
         effective_to: "",
     };
 };
+// const createLateRule = (): LateRule => ({
+//     delay_from_days: 1,
+//     delay_to_days: 10,
+//     fee_type: "fixed",
+//     fee_value: "",
+//     effective_from: getTodayLocalDate(),
+//     effective_to: "",
+
+
 const createLateRule = (): LateRule => ({
-    delay_from_days: 1,
-    delay_to_days: 10,
+    delay_from_days: "",
+    delay_to_days: "",
     fee_type: "fixed",
     fee_value: "",
-    effective_from: getTodayLocalDate(),
+    effective_from: "",
     effective_to: "",
 });
 
@@ -459,18 +468,58 @@ const rawLateRules =
     data?.lateRules ??
     (config?.lateRule ? [config.lateRule] : []);
 
+// const normalizedLateRules: LateRule[] =
+//     Array.isArray(rawLateRules)
+//         ? rawLateRules.map((rule: any) => ({
+//             ...(rule.id ? { id: Number(rule.id) } : {}),
+
+//             delay_from_days: Number(
+//                 rule.delay_from_days ?? ""
+//             ),
+
+//             delay_to_days: Number(
+//                 rule.delay_to_days ?? ""
+//             ),
+
+//             fee_type: String(
+//                 rule.fee_type ??
+//                 rule.late_fee_type ??
+//                 "fixed"
+//             ).toLowerCase(),
+
+//             fee_value: Number(
+//                 rule.fee_value ??
+//                 rule.late_fee_value ??
+//                 0
+//             ),
+
+//             effective_from: rule.effective_from
+//                 ? String(rule.effective_from).slice(0, 10)
+//                 : "",
+
+//             effective_to: rule.effective_to
+//                 ? String(rule.effective_to).slice(0, 10)
+//                 : "",
+//         }))
+//         : [];
 const normalizedLateRules: LateRule[] =
     Array.isArray(rawLateRules)
         ? rawLateRules.map((rule: any) => ({
             ...(rule.id ? { id: Number(rule.id) } : {}),
 
-            delay_from_days: Number(
-                rule.delay_from_days ?? ""
-            ),
+            delay_from_days:
+                rule.delay_from_days === null ||
+                rule.delay_from_days === undefined ||
+                rule.delay_from_days === ""
+                    ? ""
+                    : Number(rule.delay_from_days),
 
-            delay_to_days: Number(
-                rule.delay_to_days ?? ""
-            ),
+            delay_to_days:
+                rule.delay_to_days === null ||
+                rule.delay_to_days === undefined ||
+                rule.delay_to_days === ""
+                    ? ""
+                    : Number(rule.delay_to_days),
 
             fee_type: String(
                 rule.fee_type ??
@@ -478,11 +527,15 @@ const normalizedLateRules: LateRule[] =
                 "fixed"
             ).toLowerCase(),
 
-            fee_value: Number(
-                rule.fee_value ??
-                rule.late_fee_value ??
-                0
-            ),
+            fee_value:
+                rule.fee_value === null ||
+                rule.fee_value === undefined ||
+                rule.fee_value === ""
+                    ? ""
+                    : Number(
+                        rule.fee_value ??
+                        rule.late_fee_value
+                    ),
 
             effective_from: rule.effective_from
                 ? String(rule.effective_from).slice(0, 10)
@@ -493,7 +546,6 @@ const normalizedLateRules: LateRule[] =
                 : "",
         }))
         : [];
-
 console.log(
     "[Maintenance] Late rules loaded:",
     normalizedLateRules
