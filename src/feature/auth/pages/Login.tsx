@@ -757,7 +757,7 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
 
       {!showGatePopup && (
         <div className="fixed inset-0 overflow-y-auto bg-black/70 flex items-center justify-center p-4 z-[100]">
-          <div className="w-full max-w-md my-auto bg-[#020b3d] p-2 rounded-3xl relative">
+          <div className="w-full max-w-sm max-h-[calc(100dvh-2rem)] my-auto overflow-y-auto overscroll-contain bg-[#020b3d] p-2 rounded-3xl relative">
             {/* Close */}
             <button
               onClick={() => navigate("/")}
@@ -766,11 +766,11 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
               <X size={20} />
             </button>
 
-            <div className="bg-white/10 backdrop-blur-xl border rounded-3xl p-6 text-white">
+            <div className="bg-white/10 backdrop-blur-xl border rounded-3xl p-5 text-white">
               {/* HEADER */}
-              <div className="text-center mb-6">
-                <div className="flex justify-center mb-3">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 flex items-center justify-center">
+              <div className="text-center mb-4">
+                <div className="flex justify-center mb-2">
+                  <div className="w-10 h-10 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 flex items-center justify-center">
                     <ShieldCheck size={22} />
                   </div>
                 </div>
@@ -782,7 +782,7 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} className="space-y-3">
                 {/* ORGANIZATION */}
                 <div>
                   <label className="text-xs text-gray-300 flex items-center gap-1 mb-1">
@@ -793,7 +793,7 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
                   <select
                     value={orgId}
                     onChange={(e) => setOrgId(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white text-sm outline-none focus:ring-2 focus:ring-cyan-400"
+                    className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm outline-none focus:ring-2 focus:ring-cyan-400"
                   >
                     <option value="" className="text-black">
                       Super Admin Login
@@ -820,7 +820,7 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full px-3 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white text-sm placeholder-gray-400 outline-none focus:ring-2 focus:ring-cyan-400"
+                    className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm placeholder-gray-400 outline-none focus:ring-2 focus:ring-cyan-400"
                     required
                   />
                 </div>
@@ -835,7 +835,7 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full px-3 py-2.5 pr-10 rounded-xl bg-white/10 border border-white/20 text-white text-sm placeholder-gray-400 outline-none focus:ring-2 focus:ring-cyan-400"
+                      className="w-full px-3 py-2 pr-10 rounded-xl bg-white/10 border border-white/20 text-white text-sm placeholder-gray-400 outline-none focus:ring-2 focus:ring-cyan-400"
                       required
                     />
 
@@ -877,7 +877,7 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-sm font-semibold hover:opacity-90 transition disabled:opacity-50"
+                  className="w-full py-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-sm font-semibold hover:opacity-90 transition disabled:opacity-50"
                 >
                   {loading ? "Logging in..." : "Login"}
                 </button>
@@ -893,7 +893,7 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
 
       {showGatePopup && (
         <div className="fixed inset-0 overflow-y-auto bg-black/80 flex items-center justify-center p-4 z-[200]">
-          <div className="w-full max-w-md my-auto bg-[#020b3d] p-2 rounded-3xl relative">
+          <div className="w-full max-w-sm max-h-[calc(100dvh-2rem)] my-auto overflow-y-auto overscroll-contain bg-[#020b3d] p-2 rounded-3xl relative">
             {/* Close */}
             <button
               onClick={handleCloseGatePopup}
@@ -903,11 +903,11 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
               <X size={20} />
             </button>
 
-            <div className="bg-white/10 backdrop-blur-xl border rounded-3xl p-6 text-white">
+            <div className="bg-white/10 backdrop-blur-xl border rounded-3xl p-5 text-white">
               {/* HEADER */}
-              <div className="text-center mb-6">
-                <div className="flex justify-center mb-3">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 flex items-center justify-center">
+              <div className="text-center mb-4">
+                <div className="flex justify-center mb-2">
+                  <div className="w-10 h-10 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 flex items-center justify-center">
                     <DoorOpen size={22} />
                   </div>
                 </div>
@@ -937,7 +937,7 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
                       setGateId(e.target.value);
                       setGateError("");
                     }}
-                    className="w-full px-3 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white text-sm outline-none focus:ring-2 focus:ring-cyan-400"
+                    className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm outline-none focus:ring-2 focus:ring-cyan-400"
                   >
                     <option value="" className="text-black">
                       Select Gate
@@ -968,7 +968,7 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
                 type="button"
                 onClick={handleGateContinue}
                 disabled={gateLoading || gates.length === 0 || !gateId}
-                className="w-full mt-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-sm font-semibold hover:opacity-90 transition disabled:opacity-50"
+                className="w-full mt-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-sm font-semibold hover:opacity-90 transition disabled:opacity-50"
               >
                 Continue
               </button>
