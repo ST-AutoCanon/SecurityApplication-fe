@@ -205,7 +205,7 @@ const createSpecialCharge = (): SpecialCharge => {
 //     fee_value: "",
 //     effective_from: getTodayLocalDate(),
 //     effective_to: "",
-// });
+
 
 const createLateRule = (): LateRule => ({
     delay_from_days: "",
