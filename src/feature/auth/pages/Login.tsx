@@ -749,185 +749,428 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
     navigate("/");
   };
 
+  // return (
+  //   <>
+  //     {/* =====================================================
+  //         LOGIN POPUP
+  //     ====================================================== */}
+
+  //     {!showGatePopup && (
+  //       <div className="fixed inset-0 overflow-y-auto bg-black/70 flex items-center justify-center p-4 z-[100]">
+  //         <div className="w-full max-w-sm max-h-[calc(100dvh-2rem)] my-auto overflow-y-auto overscroll-contain bg-[#020b3d] p-2 rounded-3xl relative">
+  //           {/* Close */}
+  //           <button
+  //             onClick={() => navigate("/")}
+  //             className="absolute top-4 right-4 text-gray-300 hover:text-white z-10"
+  //           >
+  //             <X size={20} />
+  //           </button>
+
+  //           <div className="bg-white/10 backdrop-blur-xl border rounded-3xl p-5 text-white">
+  //             {/* HEADER */}
+  //             <div className="text-center mb-4">
+  //               <div className="flex justify-center mb-2">
+  //                 <div className="w-10 h-10 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 flex items-center justify-center">
+  //                   <ShieldCheck size={22} />
+  //                 </div>
+  //               </div>
+
+  //               <h2 className="text-xl font-bold">Smart Entry Login</h2>
+
+  //               <p className="text-gray-300 text-xs mt-1">
+  //                 Secure Access Portal
+  //               </p>
+  //             </div>
+
+  //             <form onSubmit={handleSubmit} className="space-y-3">
+  //               {/* ORGANIZATION */}
+  //               <div>
+  //                 <label className="text-xs text-gray-300 flex items-center gap-1 mb-1">
+  //                   <Building2 size={12} />
+  //                   Organization
+  //                 </label>
+
+  //                 <select
+  //                   value={orgId}
+  //                   onChange={(e) => setOrgId(e.target.value)}
+  //                   className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm outline-none focus:ring-2 focus:ring-cyan-400"
+  //                 >
+  //                   <option value="" className="text-black">
+  //                     Super Admin Login
+  //                   </option>
+
+  //                   {orgCodes.map((org: any) => (
+  //                     <option
+  //                       key={org.id}
+  //                       value={org.id}
+  //                       className="text-black"
+  //                     >
+  //                       {org.org_name}
+  //                     </option>
+  //                   ))}
+  //                 </select>
+  //               </div>
+
+  //               {/* EMAIL */}
+  //               <div>
+  //                 <label className="text-xs text-gray-300">Email-Id</label>
+
+  //                 <input
+  //                   type="email"
+  //                   value={email}
+  //                   onChange={(e) => setEmail(e.target.value)}
+  //                   placeholder="you@example.com"
+  //                   className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm placeholder-gray-400 outline-none focus:ring-2 focus:ring-cyan-400"
+  //                   required
+  //                 />
+  //               </div>
+
+  //               {/* PASSWORD */}
+  //               <div>
+  //                 <label className="text-xs text-gray-300">Password</label>
+
+  //                 <div className="relative">
+  //                   <input
+  //                     type={showPassword ? "text" : "password"}
+  //                     value={password}
+  //                     onChange={(e) => setPassword(e.target.value)}
+  //                     placeholder="••••••••"
+  //                     className="w-full px-3 py-2 pr-10 rounded-xl bg-white/10 border border-white/20 text-white text-sm placeholder-gray-400 outline-none focus:ring-2 focus:ring-cyan-400"
+  //                     required
+  //                   />
+
+  //                   <button
+  //                     type="button"
+  //                     onClick={() => setShowPassword(!showPassword)}
+  //                     className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-600"
+  //                   >
+  //                     {showPassword ? <EyeOff size={26} /> : <Eye size={26} />}
+  //                   </button>
+  //                 </div>
+
+  //                 {/* FORGOT */}
+  //                 {orgId && (
+  //                   <div className="flex justify-end mt-1">
+  //                     <button
+  //                       type="button"
+  //                       className="text-[11px] text-cyan-300 hover:underline"
+  //                       onClick={() => {
+  //                         onSuccess?.();
+
+  //                         navigate(`/forgot-password?organisation_id=${orgId}`);
+  //                       }}
+  //                     >
+  //                       Forgot Password?
+  //                     </button>
+  //                   </div>
+  //                 )}
+  //               </div>
+
+  //               {/* ERROR */}
+  //               {error && (
+  //                 <div className="bg-red-500/20 border border-red-400 text-red-200 text-xs rounded-lg px-3 py-2">
+  //                   {error}
+  //                 </div>
+  //               )}
+
+  //               {/* SUBMIT */}
+  //               <button
+  //                 type="submit"
+  //                 disabled={loading}
+  //                 className="w-full py-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-sm font-semibold hover:opacity-90 transition disabled:opacity-50"
+  //               >
+  //                 {loading ? "Logging in..." : "Login"}
+  //               </button>
+  //             </form>
+  //           </div>
+  //         </div>
+  //       </div>
+  //     )}
+
+  //     {/* =====================================================
+  //         GATE SELECTION POPUP
+  //     ====================================================== */}
+
+  //     {showGatePopup && (
+  //       <div className="fixed inset-0 overflow-y-auto bg-black/80 flex items-center justify-center p-4 z-[200]">
+  //         <div className="w-full max-w-sm max-h-[calc(100dvh-2rem)] my-auto overflow-y-auto overscroll-contain bg-[#020b3d] p-2 rounded-3xl relative">
+  //           {/* Close */}
+  //           <button
+  //             onClick={handleCloseGatePopup}
+  //             className="absolute top-4 right-4 text-gray-300 hover:text-white z-10"
+  //             type="button"
+  //           >
+  //             <X size={20} />
+  //           </button>
+
+  //           <div className="bg-white/10 backdrop-blur-xl border rounded-3xl p-5 text-white">
+  //             {/* HEADER */}
+  //             <div className="text-center mb-4">
+  //               <div className="flex justify-center mb-2">
+  //                 <div className="w-10 h-10 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 flex items-center justify-center">
+  //                   <DoorOpen size={22} />
+  //                 </div>
+  //               </div>
+
+  //               <h2 className="text-xl font-bold">Select Gate</h2>
+
+  //               <p className="text-gray-300 text-xs mt-1">
+  //                 Select the gate you want to access
+  //               </p>
+  //             </div>
+
+  //             {/* GATE */}
+  //             <div>
+  //               <label className="text-xs text-gray-300 flex items-center gap-1 mb-1">
+  //                 <DoorOpen size={12} />
+  //                 Gate
+  //               </label>
+
+  //               {gateLoading ? (
+  //                 <div className="w-full px-3 py-2.5 rounded-xl bg-white/10 border border-white/20 text-gray-300 text-sm text-center">
+  //                   Loading gates...
+  //                 </div>
+  //               ) : (
+  //                 <select
+  //                   value={gateId}
+  //                   onChange={(e) => {
+  //                     setGateId(e.target.value);
+  //                     setGateError("");
+  //                   }}
+  //                   className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm outline-none focus:ring-2 focus:ring-cyan-400"
+  //                 >
+  //                   <option value="" className="text-black">
+  //                     Select Gate
+  //                   </option>
+
+  //                   {gates.map((gate: any) => (
+  //                     <option
+  //                       key={gate.id}
+  //                       value={gate.id}
+  //                       className="text-black"
+  //                     >
+  //                       {gate.name}
+  //                     </option>
+  //                   ))}
+  //                 </select>
+  //               )}
+  //             </div>
+
+  //             {/* GATE ERROR */}
+  //             {gateError && (
+  //               <div className="mt-3 bg-red-500/20 border border-red-400 text-red-200 text-xs rounded-lg px-3 py-2">
+  //                 {gateError}
+  //               </div>
+  //             )}
+
+  //             {/* CONTINUE */}
+  //             <button
+  //               type="button"
+  //               onClick={handleGateContinue}
+  //               disabled={gateLoading || gates.length === 0 || !gateId}
+  //               className="w-full mt-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-sm font-semibold hover:opacity-90 transition disabled:opacity-50"
+  //             >
+  //               Continue
+  //             </button>
+  //           </div>
+  //         </div>
+  //       </div>
+  //     )}
+  //   </>
+  // );
+
+
+
   return (
     <>
-      {/* =====================================================
-          LOGIN POPUP
-      ====================================================== */}
+      {/* =========================================
+          SMART ENTRY LOGIN POPUP
+      ========================================== */}
 
-      {!showGatePopup && (
-        <div className="fixed inset-0 overflow-y-auto bg-black/70 flex items-center justify-center p-4 z-[100]">
-          <div className="w-full max-w-sm max-h-[calc(100dvh-2rem)] my-auto overflow-y-auto overscroll-contain bg-[#020b3d] p-2 rounded-3xl relative">
-            {/* Close */}
-            <button
-              onClick={() => navigate("/")}
-              className="absolute top-4 right-4 text-gray-300 hover:text-white z-10"
-            >
-              <X size={20} />
-            </button>
+    
+{!showGatePopup && (
+  <div className="login-page fixed inset-0 z-[100] flex items-center justify-center bg-black/70">
 
-            <div className="bg-white/10 backdrop-blur-xl border rounded-3xl p-5 text-white">
-              {/* HEADER */}
-              <div className="text-center mb-4">
-                <div className="flex justify-center mb-2">
-                  <div className="w-10 h-10 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 flex items-center justify-center">
-                    <ShieldCheck size={22} />
-                  </div>
-                </div>
+    {/* OUTER BLUE SHELL */}
+    <div className="login-shell relative w-full max-w-sm rounded-3xl bg-[#020b3d] p-2">
 
-                <h2 className="text-xl font-bold">Smart Entry Login</h2>
+      {/* CLOSE BUTTON */}
+      <button
+        type="button"
+        onClick={() => navigate("/")}
+        className="absolute right-4 top-4 z-20 text-gray-300 hover:text-white"
+        aria-label="Close login"
+      >
+        <X size={20} />
+      </button>
 
-                <p className="text-gray-300 text-xs mt-1">
-                  Secure Access Portal
-                </p>
-              </div>
+      {/* INNER LOGIN CARD */}
+      <div className="login-card rounded-3xl border border-white/20 bg-white/10 p-5 text-white backdrop-blur-xl">
 
-              <form onSubmit={handleSubmit} className="space-y-3">
-                {/* ORGANIZATION */}
-                <div>
-                  <label className="text-xs text-gray-300 flex items-center gap-1 mb-1">
-                    <Building2 size={12} />
-                    Organization
-                  </label>
-
-                  <select
-                    value={orgId}
-                    onChange={(e) => setOrgId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm outline-none focus:ring-2 focus:ring-cyan-400"
-                  >
-                    <option value="" className="text-black">
-                      Super Admin Login
-                    </option>
-
-                    {orgCodes.map((org: any) => (
-                      <option
-                        key={org.id}
-                        value={org.id}
-                        className="text-black"
-                      >
-                        {org.org_name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* EMAIL */}
-                <div>
-                  <label className="text-xs text-gray-300">Email-Id</label>
-
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm placeholder-gray-400 outline-none focus:ring-2 focus:ring-cyan-400"
-                    required
-                  />
-                </div>
-
-                {/* PASSWORD */}
-                <div>
-                  <label className="text-xs text-gray-300">Password</label>
-
-                  <div className="relative">
-                    <input
-                      type={showPassword ? "text" : "password"}
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="••••••••"
-                      className="w-full px-3 py-2 pr-10 rounded-xl bg-white/10 border border-white/20 text-white text-sm placeholder-gray-400 outline-none focus:ring-2 focus:ring-cyan-400"
-                      required
-                    />
-
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-600"
-                    >
-                      {showPassword ? <EyeOff size={26} /> : <Eye size={26} />}
-                    </button>
-                  </div>
-
-                  {/* FORGOT */}
-                  {orgId && (
-                    <div className="flex justify-end mt-1">
-                      <button
-                        type="button"
-                        className="text-[11px] text-cyan-300 hover:underline"
-                        onClick={() => {
-                          onSuccess?.();
-
-                          navigate(`/forgot-password?organisation_id=${orgId}`);
-                        }}
-                      >
-                        Forgot Password?
-                      </button>
-                    </div>
-                  )}
-                </div>
-
-                {/* ERROR */}
-                {error && (
-                  <div className="bg-red-500/20 border border-red-400 text-red-200 text-xs rounded-lg px-3 py-2">
-                    {error}
-                  </div>
-                )}
-
-                {/* SUBMIT */}
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-sm font-semibold hover:opacity-90 transition disabled:opacity-50"
-                >
-                  {loading ? "Logging in..." : "Login"}
-                </button>
-              </form>
+        {/* HEADER */}
+        <div className="login-header mb-4 text-center">
+          <div className="mb-2 flex justify-center">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500">
+              <ShieldCheck size={22} />
             </div>
           </div>
-        </div>
-      )}
 
-      {/* =====================================================
-          GATE SELECTION POPUP
-      ====================================================== */}
+          <h2 className="text-xl font-bold">Smart Entry Login</h2>
+          <p className="mt-1 text-xs text-gray-300">
+            Secure Access Portal
+          </p>
+        </div>
+
+        {/* LOGIN FORM */}
+        <form onSubmit={handleSubmit} className="login-form space-y-3">
+
+          <div>
+            <label className="mb-1 flex items-center gap-1 text-xs text-gray-300">
+              <Building2 size={12} />
+              Organization
+            </label>
+
+            <select
+              value={orgId}
+              onChange={(e) => setOrgId(e.target.value)}
+              className="w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-cyan-400"
+            >
+              <option value="" className="text-black">
+                Super Admin Login
+              </option>
+
+              {orgCodes.map((org: any) => (
+                <option key={org.id} value={org.id} className="text-black">
+                  {org.org_name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs text-gray-300">
+              Email-Id
+            </label>
+
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              className="w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white outline-none placeholder:text-gray-400 focus:ring-2 focus:ring-cyan-400"
+              required
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs text-gray-300">
+              Password
+            </label>
+
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 pr-10 text-sm text-white outline-none placeholder:text-gray-400 focus:ring-2 focus:ring-cyan-400"
+                required
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-300"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+              </button>
+            </div>
+
+            {orgId && (
+              <div className="mt-1 flex justify-end">
+                <button
+                  type="button"
+                  className="text-[11px] text-cyan-300 hover:underline"
+                  onClick={() => {
+                    onSuccess?.();
+                    navigate(`/forgot-password?organisation_id=${orgId}`);
+                  }}
+                >
+                  Forgot Password?
+                </button>
+              </div>
+            )}
+          </div>
+
+          {error && (
+            <div className="rounded-lg border border-red-400 bg-red-500/20 px-3 py-2 text-xs text-red-200">
+              {error}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
+          >
+            {loading ? "Logging in..." : "Login"}
+          </button>
+
+        </form>
+      </div>
+    </div>
+  </div>
+)}
+
+      {/* =========================================
+          SECURITY GATE SELECTION POPUP
+      ========================================== */}
 
       {showGatePopup && (
-        <div className="fixed inset-0 overflow-y-auto bg-black/80 flex items-center justify-center p-4 z-[200]">
-          <div className="w-full max-w-sm max-h-[calc(100dvh-2rem)] my-auto overflow-y-auto overscroll-contain bg-[#020b3d] p-2 rounded-3xl relative">
-            {/* Close */}
+        // <div className="fixed inset-0 z-[200] flex items-center justify-center overflow-y-auto bg-black/80 p-4">
+<div className="gate-page fixed inset-0 z-[200] flex items-center justify-center overflow-y-auto bg-black/80 p-2">
+          <div className="relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto overscroll-contain rounded-3xl bg-[#020b3d] p-2">
+
+            {/* CLOSE */}
             <button
-              onClick={handleCloseGatePopup}
-              className="absolute top-4 right-4 text-gray-300 hover:text-white z-10"
               type="button"
+              onClick={handleCloseGatePopup}
+              className="absolute right-4 top-4 z-10 text-gray-300 hover:text-white"
             >
               <X size={20} />
             </button>
 
-            <div className="bg-white/10 backdrop-blur-xl border rounded-3xl p-5 text-white">
+            <div className="rounded-3xl border border-white/20 bg-white/10 p-5 text-white backdrop-blur-xl">
+
               {/* HEADER */}
-              <div className="text-center mb-4">
-                <div className="flex justify-center mb-2">
-                  <div className="w-10 h-10 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 flex items-center justify-center">
+              <div className="mb-4 text-center">
+
+                <div className="mb-2 flex justify-center">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500">
                     <DoorOpen size={22} />
                   </div>
                 </div>
 
-                <h2 className="text-xl font-bold">Select Gate</h2>
+                <h2 className="text-xl font-bold">
+                  Select Gate
+                </h2>
 
-                <p className="text-gray-300 text-xs mt-1">
+                <p className="mt-1 text-xs text-gray-300">
                   Select the gate you want to access
                 </p>
+
               </div>
 
-              {/* GATE */}
+              {/* GATE SELECT */}
               <div>
-                <label className="text-xs text-gray-300 flex items-center gap-1 mb-1">
+                <label className="mb-1 flex items-center gap-1 text-xs text-gray-300">
                   <DoorOpen size={12} />
                   Gate
                 </label>
 
                 {gateLoading ? (
-                  <div className="w-full px-3 py-2.5 rounded-xl bg-white/10 border border-white/20 text-gray-300 text-sm text-center">
+                  <div className="w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2.5 text-center text-sm text-gray-300">
                     Loading gates...
                   </div>
                 ) : (
@@ -937,7 +1180,7 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
                       setGateId(e.target.value);
                       setGateError("");
                     }}
-                    className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm outline-none focus:ring-2 focus:ring-cyan-400"
+                    className="w-full rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-cyan-400"
                   >
                     <option value="" className="text-black">
                       Select Gate
@@ -958,7 +1201,7 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
 
               {/* GATE ERROR */}
               {gateError && (
-                <div className="mt-3 bg-red-500/20 border border-red-400 text-red-200 text-xs rounded-lg px-3 py-2">
+                <div className="mt-3 rounded-lg border border-red-400 bg-red-500/20 px-3 py-2 text-xs text-red-200">
                   {gateError}
                 </div>
               )}
@@ -967,15 +1210,21 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
               <button
                 type="button"
                 onClick={handleGateContinue}
-                disabled={gateLoading || gates.length === 0 || !gateId}
-                className="w-full mt-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-sm font-semibold hover:opacity-90 transition disabled:opacity-50"
+                disabled={
+                  gateLoading ||
+                  gates.length === 0 ||
+                  !gateId
+                }
+                className="mt-4 w-full rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 py-2 text-sm font-semibold transition hover:opacity-90 disabled:opacity-50"
               >
                 Continue
               </button>
+
             </div>
           </div>
         </div>
       )}
     </>
   );
+
 }

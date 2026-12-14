@@ -1,31 +1,40 @@
+
 @import "tailwindcss";
 
+/* ============================================
+   GLOBAL ANIMATIONS
+============================================ */
+
 @keyframes scan {
-    0% {
-        transform: translateY(0);
-    }
+  0% {
+    transform: translateY(0);
+  }
 
-    50% {
-        transform: translateY(420px);
-    }
+  50% {
+    transform: translateY(420px);
+  }
 
-    100% {
-        transform: translateY(0);
-    }
+  100% {
+    transform: translateY(0);
+  }
 }
 
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-/* Swiper arrows */
+
+
+/* ============================================
+   SWIPER ARROWS
+============================================ */
 
 .swiper-button-prev,
 .swiper-button-next {
@@ -38,24 +47,10 @@
   font-weight: bold;
 }
 
-@media (max-width:8px){
 
-  .swiper-button-prev,
-  .swiper-button-next{
-      top:65%;
-      transform:translateY(-50%);
-  }
-
-  .swiper-button-prev{
-      left:8px;
-  }
-
-  .swiper-button-next{
-      right:8px;
-  }
-
-}
-/* ================= SWIPER PAGINATION ================= */
+/* ============================================
+   SWIPER PAGINATION
+============================================ */
 
 .swiper-pagination {
   bottom: 20px !important;
@@ -78,11 +73,17 @@
   opacity: 1 !important;
   transform: scale(1.1);
 }
-/* Mobile only */
+
+
+/* ============================================
+   MOBILE SWIPER ARROWS
+============================================ */
+
 @media (max-width: 768px) {
+
   .swiper-button-prev,
   .swiper-button-next {
-    top: 80% !important;   /* Move arrows closer to the image */
+    top: 80% !important;
     transform: translateY(-50%);
     z-index: 20;
   }
@@ -101,15 +102,16 @@
   }
 }
 
-/* ==========================================
+
+/* ============================================
    RASPBERRY PI HOME SCREEN
    Target: 800 x 480
-   Browser zoom: 100%
-========================================== */
+============================================ */
 
-@media screen and (min-width: 700px) and
-       (max-width: 900px) and
-       (max-height: 600px) {
+@media screen and
+(min-width: 700px) and
+(max-width: 900px) and
+(max-height: 600px) {
 
   .pi-home-swiper,
   .pi-home-swiper .swiper-wrapper,
@@ -185,8 +187,17 @@
     bottom: 5px !important;
   }
 }
-/* Raspberry Pi Home Page - 800 x 480 */
-@media screen and (min-width: 700px) and (max-width: 900px) and (max-height: 600px) {
+
+
+/* ============================================
+   RASPBERRY PI HOME PAGE
+   Additional layout adjustments
+============================================ */
+
+@media screen and
+(min-width: 700px) and
+(max-width: 900px) and
+(max-height: 600px) {
 
   .pi-home-swiper {
     height: calc(100svh - 70px);
@@ -277,109 +288,156 @@
   }
 }
 
+
 /* ============================================
-   SMART ENTRY – RASPBERRY PI LOGIN (800 × 480)
-   Aggressive compact layout for 100 % zoom
-   ============================================ */
+   SMART ENTRY – RASPBERRY PI LOGIN
+   Target: 800 x 480
+   Browser zoom: 100%
+============================================ */
 
-/* Base – always apply on small viewports */
-@media screen and (max-width: 900px) and (max-height: 600px) {
+@media screen and
+(min-width: 700px) and
+(max-width: 1100px) and
+(max-height: 750px) {
 
-  html, body {
-    height: 100%;
-    overflow: hidden;
+  /* PREVENT PAGE SCROLL WHEN LOGIN IS OPEN */
+
+  html:has(.login-page),
+  body:has(.login-page) {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
   }
 
-  /* Full-screen overlay */
+
+  /* LOGIN OVERLAY */
+
   .login-page {
     position: fixed !important;
     inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
+    z-index: 9999 !important;
+
+    width: 100vw !important;
+    height: 100vh !important;
     height: 100dvh !important;
 
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
 
-    padding: 4px !important;
+    padding: 5px !important;
+    margin: 0 !important;
+
     box-sizing: border-box !important;
     overflow: hidden !important;
-    background: rgba(0, 0, 0, 0.75) !important;
   }
 
-  /* Outer blue shell */
+
+  /* OUTER BLUE LOGIN SHELL */
+
   .login-shell {
-    width: 100% !important;
-    max-width: 360px !important;
-    max-height: calc(100dvh - 8px) !important;
+    position: relative !important;
 
-    padding: 3px !important;
-    margin: 0 auto !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-    border-radius: 16px !important;
-  }
+    width: 330px !important;
+    max-width: calc(100vw - 20px) !important;
 
-  /* Inner card */
-  .login-card {
-    width: 100% !important;
-    max-height: calc(100dvh - 14px) !important;
+    height: auto !important;
+    max-height: calc(100dvh - 12px) !important;
 
-    padding: 10px 14px !important;
-    border-radius: 14px !important;
+    margin: auto !important;
+    padding: 5px !important;
+
     box-sizing: border-box !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
+
+    border-radius: 16px !important;
+    flex-shrink: 1 !important;
   }
 
-  /* Header */
+
+  /* INNER LOGIN CARD */
+
+  .login-card {
+    width: 100% !important;
+    height: auto !important;
+
+    padding: 9px 12px !important;
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+    overflow: visible !important;
+
+    border-radius: 13px !important;
+  }
+
+
+  /* LOGIN HEADER */
+
   .login-header {
-    margin-bottom: 6px !important;
+    flex-shrink: 0 !important;
+    margin-bottom: 5px !important;
+    text-align: center !important;
   }
 
   .login-header > div:first-child > div {
-    width: 32px !important;
-    height: 32px !important;
+    width: 29px !important;
+    height: 29px !important;
     border-radius: 8px !important;
   }
 
   .login-header svg {
-    width: 16px !important;
-    height: 16px !important;
+    width: 15px !important;
+    height: 15px !important;
   }
 
   .login-header h2 {
     font-size: 16px !important;
-    line-height: 1.15 !important;
-    margin: 0 !important;
+    line-height: 19px !important;
+    margin: 2px 0 !important;
   }
 
   .login-header p {
-    font-size: 10px !important;
-    margin-top: 2px !important;
-    line-height: 1.2 !important;
+    font-size: 9px !important;
+    line-height: 12px !important;
+    margin: 0 !important;
   }
 
-  /* Form spacing */
+
+  /* LOGIN FORM */
+
   .login-form {
-    display: flex;
-    flex-direction: column;
-    gap: 7px !important;
+    width: 100% !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    gap: 5px !important;
+
+    flex-shrink: 1 !important;
+    min-height: 0 !important;
   }
 
-  .login-form > * + * {
+  .login-form > * {
     margin-top: 0 !important;
+    margin-bottom: 0 !important;
   }
 
-  /* Labels */
+
+  /* LABELS */
+
   .login-form label {
+    display: flex !important;
+    align-items: center !important;
+
+    gap: 3px !important;
+
     font-size: 10px !important;
-    line-height: 1.2 !important;
+    line-height: 12px !important;
+
     margin-bottom: 2px !important;
-    display: flex;
-    align-items: center;
-    gap: 3px;
   }
 
   .login-form label svg {
@@ -387,114 +445,169 @@
     height: 11px !important;
   }
 
-  /* Inputs & select */
+
+  /* INPUTS AND SELECT */
+
   .login-form input,
   .login-form select {
     width: 100% !important;
-    height: 32px !important;
-    min-height: 32px !important;
-    padding: 4px 10px !important;
+
+    height: 31px !important;
+    min-height: 31px !important;
+
+    padding: 4px 9px !important;
+
     font-size: 12px !important;
-    border-radius: 8px !important;
+
+    border-radius: 7px !important;
     box-sizing: border-box !important;
   }
 
-  /* Password eye icon */
+
+  /* PASSWORD EYE ICON */
+
   .login-form input[type="password"],
   .login-form input[type="text"] {
-    padding-right: 34px !important;
+    padding-right: 32px !important;
   }
 
   .login-form .relative button {
-    right: 8px !important;
+    right: 7px !important;
   }
 
   .login-form .relative button svg {
-    width: 16px !important;
-    height: 16px !important;
+    width: 15px !important;
+    height: 15px !important;
   }
 
-  /* Forgot password link */
-  .login-form button.text-\[11px\],
+
+  /* FORGOT PASSWORD */
+
   .login-form .text-\[11px\] {
     font-size: 10px !important;
     margin-top: 2px !important;
   }
 
-  /* Error box */
+
+  /* ERROR MESSAGE */
+
   .login-form .bg-red-500\/20 {
-    padding: 5px 8px !important;
+    padding: 4px 7px !important;
     font-size: 10px !important;
     border-radius: 6px !important;
   }
 
-  /* Login / Continue button */
-  .login-form button[type="submit"],
-  .login-card button[type="button"] {
+
+  /* LOGIN BUTTON */
+
+  .login-form button[type="submit"] {
     width: 100% !important;
-    min-height: 32px !important;
+
     height: 32px !important;
-    padding: 0 12px !important;
-    font-size: 13px !important;
-    border-radius: 8px !important;
-    margin-top: 4px !important;
+    min-height: 32px !important;
+
+    padding: 4px 10px !important;
+    margin: 3px 0 0 !important;
+
+    font-size: 12px !important;
+    border-radius: 7px !important;
+
+    flex-shrink: 0 !important;
   }
 
-  /* Close (X) button */
+
+  /* CLOSE BUTTON */
+
   .login-shell > button {
-    top: 6px !important;
-    right: 6px !important;
+    position: absolute !important;
+
+    top: 5px !important;
+    right: 5px !important;
+
+    z-index: 20 !important;
   }
 
   .login-shell > button svg {
-    width: 16px !important;
-    height: 16px !important;
+    width: 14px !important;
+    height: 14px !important;
+  }
+
+
+  /* HIDE LOGIN SCROLLBARS */
+
+  .login-page,
+  .login-page * {
+    scrollbar-width: none !important;
+  }
+
+  .login-page *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
   }
 }
 
-/* Extra-tight for very short screens / extra browser chrome */
-@media screen and (max-width: 900px) and (max-height: 440px) {
 
-  .login-page {
-    padding: 2px !important;
-    align-items: flex-start !important;
-  }
+/* ============================================
+   EXTRA COMPACT LOGIN
+   Short viewport adjustment
+============================================ */
+
+@media screen and
+(min-width: 700px) and
+(max-width: 1100px) and
+(max-height: 440px) {
 
   .login-shell {
-    max-width: 340px !important;
-    max-height: calc(100dvh - 4px) !important;
-    padding: 2px !important;
+    max-height: calc(100dvh - 8px) !important;
   }
 
   .login-card {
-    max-height: calc(100dvh - 8px) !important;
-    padding: 8px 12px !important;
+    padding: 6px 10px !important;
   }
 
   .login-header {
-    margin-bottom: 4px !important;
-  }
-
-  .login-header > div:first-child > div {
-    width: 28px !important;
-    height: 28px !important;
+    margin-bottom: 3px !important;
   }
 
   .login-header h2 {
-    font-size: 15px !important;
+    font-size: 14px !important;
+    line-height: 16px !important;
   }
 
   .login-form {
-    gap: 5px !important;
+    gap: 3px !important;
   }
 
   .login-form input,
-  .login-form select,
-  .login-form button[type="submit"],
-  .login-card button[type="button"] {
-    height: 30px !important;
-    min-height: 30px !important;
-    font-size: 12px !important;
+  .login-form select {
+    height: 27px !important;
+    min-height: 27px !important;
+  }
+
+  .login-form button[type="submit"] {
+    height: 28px !important;
+    min-height: 28px !important;
   }
 }
 
+
+/* ============================================
+   SECURITY GATE POPUP
+============================================ */
+
+@media screen and
+(min-width: 700px) and
+(max-width: 1100px) and
+(max-height: 750px) {
+
+  .gate-page {
+    padding: 6px !important;
+  }
+
+  .gate-page > div {
+    max-height: calc(100dvh - 12px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+}

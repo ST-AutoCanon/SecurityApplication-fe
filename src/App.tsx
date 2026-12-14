@@ -89,7 +89,7 @@ const Layout = () => {
           element={<PublicForm />}
         />
 
-        <Route
+        {/* <Route
           path="/login"
           element={
             <>
@@ -97,7 +97,18 @@ const Layout = () => {
               <LoginPage />
             </>
           }
-        />
+        /> */}
+
+
+<Route
+  path="/login"
+  element={
+    <div className="login-route">
+      <HomePage />
+      <LoginPage />
+    </div>
+  }
+/>
 
         {/* Super Admin */}
         <Route
