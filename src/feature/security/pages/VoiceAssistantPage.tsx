@@ -4965,24 +4965,154 @@ console.log("==============================");
 
   if (isInitializing) {
     return (
-      <div className="flex items-center justify-center h-screen text-xl font-semibold">
-        Loading...
+      // <div className="flex items-center justify-center h-screen text-xl font-semibold">
+      <div className="flex h-dvh w-full items-center justify-center text-base font-semibold"> 
+      Loading...
       </div>
     );
   }
 
   if (isLoadingModels) {
-    return (
-      <div className="flex h-screen items-center justify-center">
-        <div className="text-center">
-          <div className="text-xl font-semibold">
-            Loading Face Recognition Models...
-          </div>
 
-          <div className="mt-2 text-gray-500">Please wait a few seconds.</div>
-        </div>
+return (
+  // <div className="h-dvh w-full overflow-hidden bg-gradient-to-br from-slate-100 via-blue-50 to-cyan-100">
+<div className="voice-register-page flex h-dvh w-full flex-col overflow-hidden bg-gradient-to-br from-slate-100 via-blue-50 to-cyan-100">
+  {/* MAIN PAGE CONTAINER */}
+    {/* <div className="mx-auto flex h-full w-full max-w-7xl flex-col gap-2 px-2 py-2 sm:gap-3 sm:px-4 sm:py-3 lg:px-8"> */}
+    <div className="voice-register-inner h-full w-full max-w-7xl flex-col gap-2 px-2 py-2 sm:gap-3 sm:px-4 sm:py-3 lg:px-8">
+
+      {/* HEADER - always visible */}
+      <div className="shrink-0">
+        <VoiceHeader
+          organisationName={user?.organisation_name}
+          moduleName={selectedModule?.template_name}
+          listening={listening}
+        />
       </div>
-    );
+
+      {/* CONTENT - scrolls independently when necessary */}
+      {/* <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain"> */}
+<div className="voice-register-content min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        {/* MODULE SELECTION */}
+        {!selectedModule && (
+          <VoiceQuestion
+            field={{
+              field_key: "module",
+              field_label: "Please say the registration category.",
+              is_required: true,
+            }}
+            currentStep={0}
+            totalSteps={1}
+            transcript={transcript}
+            listening={listening}
+            speaking={speaking}
+            processing={processing}
+            categories={availableCategories}
+            onStartListening={startListening}
+            onRepeat={() => {
+              speak(
+                `Available categories are ${availableCategories.join(", ")}`,
+              );
+            }}
+            onSkip={() => {}}
+            onNext={() => {}}
+          />
+        )}
+
+        {/* QUESTION SCREEN */}
+        {selectedModule &&
+          !cameraOpen &&
+          !summaryPage &&
+          !completed &&
+          !isFaceField(currentField) && (
+            <VoiceQuestion
+              field={currentField}
+              currentStep={currentStep}
+              totalSteps={fields.length}
+              transcript={transcript}
+              listening={listening}
+              speaking={speaking}
+              processing={processing}
+              onStartListening={startListening}
+              onRepeat={repeatQuestion}
+              onSkip={skipQuestion}
+              onNext={nextQuestion}
+            />
+          )}
+
+        {/* CAMERA */}
+        {cameraOpen && !isReviewMode && (
+          <VoiceCamera
+            webcamRef={webcamRef}
+            loading={loading}
+            modelsLoaded={isModelsLoaded}
+            detected={faceDetected}
+            captured={captured}
+            captureStep={captureStep}
+            captureInstruction={captureInstruction}
+            captureType={captureType}
+            onCapture={captureFace}
+            onCancel={() => {
+              setCameraOpen(false);
+              setFaceDetected(false);
+              setCaptured(false);
+              setCurrentStep((prev) => prev + 1);
+            }}
+          />
+        )}
+
+        {/* SUMMARY */}
+        {summaryPage && !completed && (
+          <VoiceSummary
+            moduleName={selectedModule?.template_name}
+            form={formRef.current}
+            loading={loading}
+            onSubmit={submitRegistration}
+            onBack={handleReviewAgain}
+          />
+        )}
+
+        {/* SUCCESS */}
+        {completed && (
+          <SuccessScreen
+            moduleName={selectedModule?.template_name}
+            registrationId={registrationId}
+            personName={form.name || form.full_name}
+            onNewRegistration={resetRegistration}
+          />
+        )}
+
+      </div>
+    </div>
+
+    {/* ALERT */}
+    {alertData.open && (
+      <Alert
+        type={alertData.type}
+        message={alertData.message}
+        onClose={() =>
+          setAlertData((prev) => ({
+            ...prev,
+            open: false,
+          }))
+        }
+      />
+    )}
+
+  </div>
+);
+
+    // return (
+    //   <div className="flex h-screen items-center justify-center">
+    //     <div className="text-center">
+    //       <div className="text-xl font-semibold">
+    //         Loading Face Recognition Models...
+    //       </div>
+
+    //       <div className="mt-2 text-gray-500">Please wait a few seconds.</div>
+    //     </div>
+    //   </div>
+    // );
   }
 
   const isFaceField = (field?: Field) => {
