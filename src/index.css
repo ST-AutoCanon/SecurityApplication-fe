@@ -1400,3 +1400,64 @@
     gap: 12px;
   }
 }
+
+/* =========================================
+   ORGANISATION DROPDOWN
+========================================= */
+
+.login-page {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+.login-card {
+  overflow: visible !important;
+}
+
+.login-shell {
+  overflow: visible !important;
+}
+
+.login-page button {
+  touch-action: manipulation;
+}
+
+/* Organisation dropdown scrollbar */
+.login-page .overflow-y-auto::-webkit-scrollbar {
+  width: 7px;
+}
+
+.login-page .overflow-y-auto::-webkit-scrollbar-track {
+  background: #e5e7eb;
+  border-radius: 10px;
+}
+
+.login-page .overflow-y-auto::-webkit-scrollbar-thumb {
+  background: #64748b;
+  border-radius: 10px;
+}
+
+.login-page .overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Raspberry Pi 800 x 480 */
+@media screen and (max-width: 850px) and (max-height: 500px) {
+  .login-page .overflow-y-auto {
+    scrollbar-width: thin;
+  }
+}
+@media screen and (max-width: 850px) and (max-height: 500px) {
+  .login-shell > button[aria-label="Close login"] {
+    width: 52px;
+    height: 52px;
+    top: 12px;
+    right: 12px;
+  }
+
+  .login-shell > button[aria-label="Close login"] svg {
+    width: 32px;
+    height: 32px;
+  }
+}
