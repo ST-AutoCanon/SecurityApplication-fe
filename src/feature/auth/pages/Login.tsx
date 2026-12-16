@@ -233,7 +233,7 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
   const [orgId, setOrgId] = useState("");
 
   const [orgCodes, setOrgCodes] = useState<any[]>([]);
-
+const [showOrgDropdown, setShowOrgDropdown] = useState(false);
   // Gates
   const [gates, setGates] = useState<any[]>([]);
   const [gateId, setGateId] = useState("");
@@ -995,14 +995,38 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
     <div className="login-shell relative w-full max-w-sm rounded-3xl bg-[#020b3d] p-2">
 
       {/* CLOSE BUTTON */}
-      <button
+      {/* <button
         type="button"
         onClick={() => navigate("/")}
         className="absolute right-4 top-4 z-20 text-gray-300 hover:text-white"
         aria-label="Close login"
       >
         <X size={20} />
-      </button>
+      </button> */}
+
+      <button
+  type="button"
+  onClick={() => navigate("/")}
+  className="
+    absolute
+    right-5
+    top-5
+    z-50
+    flex
+    h-22
+    w-22
+    items-center
+    justify-center
+    text-white
+    hover:text-cyan-300
+    active:scale-95
+    transition
+    cursor-pointer
+  "
+  aria-label="Close login"
+>
+  <X size={30} strokeWidth={5.0} />
+</button>
 
       {/* INNER LOGIN CARD */}
       <div className="login-card rounded-3xl border border-white/20 bg-white/10 p-5 text-white backdrop-blur-xl">
@@ -1024,7 +1048,7 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
         {/* LOGIN FORM */}
         <form onSubmit={handleSubmit} className="login-form space-y-3">
 
-          <div>
+          {/* <div>
             <label className="mb-1 flex items-center gap-1 text-xs text-gray-300">
               <Building2 size={12} />
               Organization
@@ -1045,7 +1069,88 @@ export default function LoginPage({ onSuccess }: LoginPageProps) {
                 </option>
               ))}
             </select>
-          </div>
+          </div> */}
+
+
+<div className="relative z-30">
+  <label className="mb-1 flex items-center gap-1 text-xs text-gray-300">
+    <Building2 size={12} />
+    Organization
+  </label>
+
+  {/* DROPDOWN BUTTON */}
+  <button
+    type="button"
+    onClick={() => setShowOrgDropdown((prev) => !prev)}
+    className="flex w-full items-center justify-between rounded-xl border border-white/20 bg-white/10 px-3 py-2.5 text-sm text-white outline-none focus:ring-2 focus:ring-cyan-400"
+  >
+    <span className="truncate">
+      {orgId
+        ? orgCodes.find((org: any) => String(org.id) === String(orgId))?.org_name ||
+          "Select Organization"
+        : "Super Admin Login"}
+    </span>
+
+    <span className="ml-2 flex-shrink-0">
+      {showOrgDropdown ? "▲" : "▼"}
+    </span>
+  </button>
+
+  {/* ORGANISATION LIST */}
+  {showOrgDropdown && (
+    <div
+      className="absolute left-0 right-0 top-full mt-1 z-[9999]
+        overflow-y-auto overflow-x-hidden
+        rounded-xl border border-white/20
+        bg-white shadow-2xl
+        overscroll-contain"
+      style={{
+        maxHeight: "min(210px, calc(100dvh - 260px))",
+        WebkitOverflowScrolling: "touch",
+      }}
+    >
+      {/* SUPER ADMIN */}
+      <button
+        type="button"
+        onClick={() => {
+          setOrgId("");
+          setShowOrgDropdown(false);
+        }}
+        className={`w-full px-3 py-3 text-left text-sm text-gray-900
+          hover:bg-blue-100
+          ${!orgId ? "bg-blue-50 font-semibold" : ""}`}
+      >
+        Super Admin Login
+      </button>
+
+      {/* ALL ORGANISATIONS */}
+      {orgCodes.map((org: any) => (
+        <button
+          key={org.id}
+          type="button"
+          onClick={() => {
+            setOrgId(String(org.id));
+            setShowOrgDropdown(false);
+          }}
+          className={`block w-full border-t border-gray-100
+            px-3 py-3 text-left text-sm text-gray-900
+            hover:bg-blue-100
+            ${String(orgId) === String(org.id)
+              ? "bg-blue-50 font-semibold"
+              : ""}`}
+        >
+          {org.org_name}
+        </button>
+      ))}
+
+      {orgCodes.length === 0 && (
+        <div className="px-3 py-4 text-center text-sm text-gray-500">
+          No organisations available
+        </div>
+      )}
+    </div>
+  )}
+</div>
 
           <div>
             <label className="mb-1 block text-xs text-gray-300">
