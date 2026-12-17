@@ -1461,3 +1461,36 @@
     height: 32px;
   }
 }
+
+/* ============================================
+   FACE REGISTRATION – Remove vertical scroll
+   Only in browser mode on Raspberry Pi (800×480)
+   Full-screen remains untouched
+============================================ */
+
+@media screen and
+(min-width: 700px) and
+(max-width: 1100px) and
+(max-height: 750px) {
+
+  /* Only when NOT in full-screen / standalone mode */
+  @media not (display-mode: fullscreen) and not (display-mode: standalone) {
+
+    .voice-camera-overlay,
+    .voice-camera-modal,
+    .voice-camera-inner,
+    [class*="FaceRegistration"],
+    [class*="face-registration"] {
+      max-height: calc(100vh - 120px) !important;  /* leave space for browser chrome */
+      overflow-y: hidden !important;               /* remove vertical scroll */
+      overflow-x: hidden !important;
+    }
+
+    /* Slightly shrink the circle so everything fits */
+    .voice-camera-circle,
+    .voice-camera-frame {
+      width: 120px !important;
+      height: 120px !important;
+    }
+  }
+}
