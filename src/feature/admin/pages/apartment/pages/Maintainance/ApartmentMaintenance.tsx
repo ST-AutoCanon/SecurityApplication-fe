@@ -3534,13 +3534,19 @@ export default function ApartmentMaintenance() {
             // const data = config?.settings ?? {};
 
             const config: any = configResult.value ?? {};
+    console.log("MAINTENANCE CONFIG RESPONSE:", config);
+    console.log("BHK RATES FROM API:", config?.bhkRates);
 
-            const data = config?.settings ?? {};
-
+const data = config?.settings ?? config;
+            // const oldBhkRates =
+            //     config?.bhkRates ??
+            //     data.bhk_rates ??
+            //     [];
             const oldBhkRates =
-                config?.bhkRates ??
-                data.bhk_rates ??
-                [];
+    config?.bhkRates ??
+    config?.bhk_rates ??
+    data.bhk_rates ??
+    [];
 
             // const normalizedBhkRates: BhkRate[] =
             //     Array.isArray(oldBhkRates)
@@ -3576,11 +3582,16 @@ export default function ApartmentMaintenance() {
                     : "bhk";
 
 
-            const rawSpecialCharges =
-                config?.specialCharges ??
-                data.special_charges ??
-                [];
+            // const rawSpecialCharges =
+            //     config?.specialCharges ??
+            //     data.special_charges ??
+            //     [];
 
+            const rawSpecialCharges =
+    config?.special_charges ??
+    config?.specialCharges ??
+    data?.special_charges ??
+    [];
             const normalizedSpecialCharges: SpecialCharge[] =
                 Array.isArray(rawSpecialCharges)
                     ? rawSpecialCharges.map((charge: any) => {
@@ -3766,6 +3777,13 @@ export default function ApartmentMaintenance() {
         : [];
         console.log("Raw API late rules:", rawLateRules);
 console.log("Normalized late rules:", normalizedLateRules);
+
+console.log("FINAL NORMALIZED SETTINGS:", {
+    bhk_rates: normalizedBhkRates,
+    special_charges: normalizedSpecialCharges,
+    late_rules: normalizedLateRules,
+    floor_charges: config?.floor_charges,
+});
             setSettings({
                 ...emptySettings,
 
@@ -3791,27 +3809,49 @@ console.log("Normalized late rules:", normalizedLateRules);
 
                 bhk_rates: normalizedBhkRates,
 
+
+                floor_charges: (
+    config?.floor_charges ??
+    config?.floorCharges ??
+    data?.floor_charges ??
+    []
+).map((charge: any) => ({
+    ...charge,
+    floor_from: charge.floor_from ?? charge.floor_number ?? "",
+    floor_to:
+        charge.floor_to ??
+        charge.floor_from ??
+        charge.floor_number ??
+        "",
+    monthly_amount: Number(
+        charge.monthly_amount ?? charge.amount ?? 0
+    ),
+    applicable_units:
+        charge.applicable_units ??
+        charge.applicable_for ??
+        "all",
+})),
                 // floor_charges:
                 //     config?.floorCharges ??
                 //     data.floor_charges ??
                 //     [],
-                floor_charges: (
-                    config?.floorCharges ??
-                    data.floor_charges ??
-                    []
-                ).map((charge: any) => ({
-                    ...charge,
-                    floor_from: charge.floor_from ?? charge.floor_number ?? "",
-                    floor_to:
-                        charge.floor_to ??
-                        charge.floor_from ??
-                        charge.floor_number ??
-                        "",
-                    monthly_amount: Number(
-                        charge.monthly_amount ?? charge.amount ?? 0
-                    ),
-                    applicable_units: charge.applicable_units ?? "all",
-                })),
+                // floor_charges: (
+                //     config?.floorCharges ??
+                //     data.floor_charges ??
+                //     []
+                // ).map((charge: any) => ({
+                //     ...charge,
+                //     floor_from: charge.floor_from ?? charge.floor_number ?? "",
+                //     floor_to:
+                //         charge.floor_to ??
+                //         charge.floor_from ??
+                //         charge.floor_number ??
+                //         "",
+                //     monthly_amount: Number(
+                //         charge.monthly_amount ?? charge.amount ?? 0
+                //     ),
+                //     applicable_units: charge.applicable_units ?? "all",
+                // })),
                 //                 special_charges: (
                 //     data.specialCharges ??
                 //     data.special_charges ??
@@ -3995,6 +4035,12 @@ console.log("Normalized late rules:", normalizedLateRules);
             if (result?.success !== false) {
                 showAlert("success", `${rate.bhk_type} rate saved successfully.`);
 
+                console.log("BHK SAVE RESPONSE:", response);
+
+const result: any = response?.data ?? response;
+
+console.log("BHK SAVE RESULT:", result);
+
                 await loadSettings();
 
             } else {
@@ -4058,27 +4104,64 @@ console.log("Normalized late rules:", normalizedLateRules);
             setShowBhkMappingPrompt(true);
         }
     };
-    const handleDeleteBhkRate = async (id: number) => {
-        console.log("Deleting BHK rate ID:", id);
 
-        if (!id) {
-            console.error("BHK rate ID is missing");
-            return;
-        }
 
-        try {
-            const response = await deleteBhkRate(id);
+const handleDeleteBhkRate = async (id: number) => {
+    if (!id) {
+        console.error("BHK rate ID is missing");
+        return;
+    }
 
-            console.log("Delete response:", response);
+    try {
+        await deleteBhkRate(id);
 
-            // Reload maintenance settings
-            const updatedSettings = await getMaintenanceSettings();
+        // Update only BHK rates.
+        // Preserve all Base Charges and other configuration values.
+        setSettings((prev) => ({
+            ...prev,
+            bhk_rates: prev.bhk_rates.filter(
+                (rate) => Number(rate.id) !== Number(id)
+            ),
+        }));
 
-            setSettings(updatedSettings);
-        } catch (error) {
-            console.error("Failed to delete BHK rate:", error);
-        }
-    };
+        showAlert("success", "BHK rate removed successfully.");
+
+    } catch (error: any) {
+        console.error(
+            "Delete BHK rate error:",
+            error?.response?.data || error
+        );
+
+        showAlert(
+            "error",
+            error?.response?.data?.message ||
+            error?.message ||
+            "Unable to delete BHK rate."
+        );
+    }
+};
+
+    // const handleDeleteBhkRate = async (id: number) => {
+    //     console.log("Deleting BHK rate ID:", id);
+
+    //     if (!id) {
+    //         console.error("BHK rate ID is missing");
+    //         return;
+    //     }
+
+    //     try {
+    //         const response = await deleteBhkRate(id);
+
+    //         console.log("Delete response:", response);
+
+    //         // Reload maintenance settings
+    //         const updatedSettings = await getMaintenanceSettings();
+
+    //         setSettings(updatedSettings);
+    //     } catch (error) {
+    //         console.error("Failed to delete BHK rate:", error);
+    //     }
+    // };
     /* ---------------------------------------------------------------------- */
     /* BHK RATE HANDLERS                                                      */
     /* ---------------------------------------------------------------------- */
@@ -4164,37 +4247,99 @@ console.log("Normalized late rules:", normalizedLateRules);
     // };
 
 
+    // const updateSpecialCharge = (
+    //     index: number,
+    //     key: keyof SpecialCharge,
+    //     value: string
+    // ) => {
+    //     const updated = [...settings.special_charges];
+    //     const current = updated[index];
+
+    //     if (key === "frequency") {
+    //         const months = getDefaultPayableMonths(value);
+
+    //         updated[index] = {
+    //             ...current,
+    //             frequency: value,
+    //             payable_months: months.join(","),
+    //             effective_from: getAutomaticEffectiveFrom(months),
+    //         };
+
+    //     } else {
+    //         updated[index] = {
+    //             ...current,
+    //             [key]:
+    //                 key === "amount" || key === "interval_months"
+    //                     ? numberValue(value)
+    //                     : value,
+    //         } as SpecialCharge;
+    //     }
+
+    //     updateSettings("special_charges", updated);
+    // };
+
     const updateSpecialCharge = (
-        index: number,
-        key: keyof SpecialCharge,
-        value: string
-    ) => {
-        const updated = [...settings.special_charges];
-        const current = updated[index];
+    index: number,
+    key: keyof SpecialCharge,
+    value: string
+) => {
+    const updated = [...settings.special_charges];
+    const current = updated[index];
 
-        if (key === "frequency") {
-            const months = getDefaultPayableMonths(value);
-
-            updated[index] = {
-                ...current,
-                frequency: value,
-                payable_months: months.join(","),
-                effective_from: getAutomaticEffectiveFrom(months),
-            };
-
-        } else {
-            updated[index] = {
-                ...current,
-                [key]:
-                    key === "amount" || key === "interval_months"
-                        ? numberValue(value)
-                        : value,
-            } as SpecialCharge;
+    if (key === "effective_to") {
+        if (
+            value &&
+            current.effective_from &&
+            value < current.effective_from
+        ) {
+            showAlert(
+                "error",
+                "Effective To date cannot be earlier than Effective From date."
+            );
+            return;
         }
+    }
 
-        updateSettings("special_charges", updated);
-    };
+    if (key === "effective_from") {
+        if (
+            value &&
+            current.effective_to &&
+            current.effective_to < value
+        ) {
+            showAlert(
+                "error",
+                "Effective From date cannot be later than Effective To date."
+            );
+            return;
+        }
+    }
 
+    if (key === "frequency") {
+        const months = getDefaultPayableMonths(value);
+
+        updated[index] = {
+            ...current,
+            frequency: value,
+            payable_months: months.join(","),
+            effective_from: getAutomaticEffectiveFrom(months),
+            effective_to:
+                current.effective_to &&
+                current.effective_to < getAutomaticEffectiveFrom(months)
+                    ? ""
+                    : current.effective_to,
+        };
+    } else {
+        updated[index] = {
+            ...current,
+            [key]:
+                key === "amount" || key === "interval_months"
+                    ? numberValue(value)
+                    : value,
+        } as SpecialCharge;
+    }
+
+    updateSettings("special_charges", updated);
+};
     // const updateSpecialChargeMonths = (
     //     index: number,
     //     month: number
@@ -4705,6 +4850,7 @@ console.log("Normalized late rules:", normalizedLateRules);
                             : "Save Configuration"}
                     </button>  */}
                 {/* SECTION NAVIGATION */}
+<div className="sticky top-0 z-40 bg-slate-50 py-2">
 
                 <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white p-2 shadow-sm">
                     <div className="flex min-w-max gap-2">
@@ -4732,7 +4878,7 @@ console.log("Normalized late rules:", normalizedLateRules);
                         ))}
                     </div>
                 </div>
-
+</div>
                 {/* ========================================================== */}
                 {/* SECTION 1: BASE CHARGES                                     */}
                 {/* ========================================================== */}
@@ -5451,7 +5597,7 @@ console.log("Normalized late rules:", normalizedLateRules);
                                                 )}
                                             </Field>
 
-                                            <Field label="Effective To (Optional)">
+                                            {/* <Field label="Effective To (Optional)">
                                                 <input
                                                     type="date"
                                                     min={charge.effective_to || undefined}
@@ -5469,8 +5615,28 @@ console.log("Normalized late rules:", normalizedLateRules);
                                                 <p className="mt-1 text-xs text-slate-500">
                                                     Leave empty if this charge should continue indefinitely.
                                                 </p>
-                                            </Field>
+                                            </Field> */}
 
+<Field label="Effective To (Optional)">
+    <input
+        type="date"
+        min={charge.effective_from || undefined}
+        className={inputClass}
+        value={charge.effective_to || ""}
+        onChange={(e) =>
+            updateSpecialCharge(
+                index,
+                "effective_to",
+                e.target.value
+            )
+        }
+    />
+
+    <p className="mt-1 text-xs text-slate-500">
+        Leave empty if this charge should continue indefinitely.
+        Effective To cannot be earlier than Effective From.
+    </p>
+</Field>
                                             {/* <div className="flex items-end">
                                                 <RemoveButton
                                                     onClick={() =>
