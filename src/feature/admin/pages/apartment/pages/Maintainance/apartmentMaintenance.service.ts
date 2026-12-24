@@ -695,10 +695,16 @@ const API_URL = `${import.meta.env.VITE_BACKEND_URL}/api/admin/apartment-mainten
 
 export type CalculationMethod = "bhk" | "area";
 
+// export interface BhkRate {
+//         id?: number;
+//         bhk_type: string;
+//     monthly_amount: number | "";
+// }
 export interface BhkRate {
-        id?: number;
-        bhk_type: string;
+    id?: number;
+    bhk_type: string;
     monthly_amount: number | "";
+    effective_from?: string;
 }
 
 export interface FloorCharge {
@@ -1018,41 +1024,120 @@ export const updateFlat = async (
 // };
 
 
-
 export const getMaintenanceSettings = async () => {
     const response = await axios.get(`${API_URL}/settings`, {
         withCredentials: true,
     });
 
     const result = unwrap(response);
-
-    // Unwrap the controller's { success, message, data } response.
     const configuration = result?.data ?? result;
 
-    return {
-        ...configuration,
+    const baseSettings = configuration?.settings ?? configuration;
 
-        late_rules:
-            configuration?.late_rules ??
-            configuration?.lateRules ??
-            [],
+    return {
+        ...baseSettings,
+
+        settings: baseSettings,
 
         bhk_rates:
             configuration?.bhk_rates ??
             configuration?.bhkRates ??
+            baseSettings?.bhk_rates ??
             [],
 
         floor_charges:
             configuration?.floor_charges ??
             configuration?.floorCharges ??
+            baseSettings?.floor_charges ??
             [],
 
         special_charges:
             configuration?.special_charges ??
             configuration?.specialCharges ??
+            baseSettings?.special_charges ??
+            [],
+
+        late_rules:
+            configuration?.late_rules ??
+            configuration?.lateRules ??
+            baseSettings?.late_rules ??
             [],
     };
 };
+// export const getMaintenanceSettings = async () => {
+//     const response = await axios.get(`${API_URL}/settings`, {
+//         withCredentials: true,
+//     });
+
+//     const result = unwrap(response);
+//     const configuration = result?.data ?? result;
+
+//     // Base Charges are returned inside configuration.settings.
+//     const baseSettings = configuration?.settings ?? {};
+
+//     return {
+//         ...baseSettings,
+
+//         // Keep the complete response available if needed.
+//         settings: baseSettings,
+
+//         bhk_rates:
+//             configuration?.bhk_rates ??
+//             configuration?.bhkRates ??
+//             [],
+
+//         floor_charges:
+//             configuration?.floor_charges ??
+//             configuration?.floorCharges ??
+//             [],
+
+//         special_charges:
+//             configuration?.special_charges ??
+//             configuration?.specialCharges ??
+//             [],
+
+//         late_rules:
+//             configuration?.late_rules ??
+//             configuration?.lateRules ??
+//             [],
+//     };
+    
+// };
+
+// export const getMaintenanceSettings = async () => {
+//     const response = await axios.get(`${API_URL}/settings`, {
+//         withCredentials: true,
+//     });
+
+//     const result = unwrap(response);
+
+//     // Unwrap the controller's { success, message, data } response.
+//     const configuration = result?.data ?? result;
+
+//     return {
+//         ...configuration,
+
+//         late_rules:
+//             configuration?.late_rules ??
+//             configuration?.lateRules ??
+//             [],
+
+//         bhk_rates:
+//             configuration?.bhk_rates ??
+//             configuration?.bhkRates ??
+//             [],
+
+//         floor_charges:
+//             configuration?.floor_charges ??
+//             configuration?.floorCharges ??
+//             [],
+
+//         special_charges:
+//             configuration?.special_charges ??
+//             configuration?.specialCharges ??
+//             [],
+//     };
+// };
 
 // =====================================
 // SAVE MAINTENANCE SETTINGS
@@ -1321,12 +1406,17 @@ export const saveBhkRate = async (rate: BhkRate) => {
         );
     }
 
+    if (!rate.effective_from) {
+        throw new Error("Effective From date is required.");
+    }
+
     const response = await axios.post(
         `${API_URL}/bhk-rates`,
         {
             bhk_type: rate.bhk_type.trim(),
             amount: Number(rate.monthly_amount),
             monthly_amount: Number(rate.monthly_amount),
+            effective_from: rate.effective_from,
         },
         {
             withCredentials: true,
@@ -1335,6 +1425,34 @@ export const saveBhkRate = async (rate: BhkRate) => {
 
     return unwrap(response);
 };
+// export const saveBhkRate = async (rate: BhkRate) => {
+//     if (!rate.bhk_type.trim()) {
+//         throw new Error("BHK type is required.");
+//     }
+
+//     if (
+//         rate.monthly_amount === "" ||
+//         Number(rate.monthly_amount) <= 0
+//     ) {
+//         throw new Error(
+//             "BHK monthly amount must be greater than zero."
+//         );
+//     }
+
+//     const response = await axios.post(
+//         `${API_URL}/bhk-rates`,
+//         {
+//             bhk_type: rate.bhk_type.trim(),
+//             amount: Number(rate.monthly_amount),
+//             monthly_amount: Number(rate.monthly_amount),
+//         },
+//         {
+//             withCredentials: true,
+//         }
+//     );
+
+//     return unwrap(response);
+// };
 // export const deleteBhkRate = async (id: number) => {
 //   const response = await axios.delete(
 //     `${API_URL}/api/admin/apartment-maintenance/bhk-rates/${id}`,
