@@ -715,6 +715,71 @@ export interface FloorCharge {
     applicable_units: "all" | "owner" | "tenant" | string;
 }
 
+export interface MaintenancePayment {
+    id: number;
+    amount: number | string;
+    payment_date: string;
+    payment_method: string;
+    transaction_reference?: string | null;
+    remarks?: string | null;
+    created_at?: string;
+}
+
+export interface MaintenanceBillHistory {
+    bill_id: number;
+    flat_id: number;
+    bill_month: string;
+    base_amount: number | string;
+    floor_charge: number | string;
+    special_charges: number | string;
+    late_fee: number | string;
+    total_amount: number | string;
+    paid_amount: number | string;
+    pending_amount: number | string;
+    due_date?: string | null;
+    status: string;
+    apartment_name?: string;
+    block_tower?: string;
+    flat_number: string | number;
+    floor_number?: string | number;
+    payments: MaintenancePayment[];
+}
+
+export interface RecordMaintenancePaymentPayload {
+    bill_id: number;
+    amount: number;
+    payment_date: string;
+    payment_method: string;
+    transaction_reference?: string;
+    remarks?: string;
+}
+
+export const getMaintenanceHistory = async (
+    flatId: number,
+    month: string
+): Promise<MaintenanceBillHistory | null> => {
+    const response = await axios.get(
+        `${API_URL}/flats/${flatId}/history`,
+        {
+            params: { month },
+            withCredentials: true,
+        }
+    );
+
+    return unwrap(response)?.data ?? unwrap(response);
+};
+
+export const recordMaintenancePayment = async (
+    payload: RecordMaintenancePaymentPayload
+) => {
+    const response = await axios.post(
+        `${API_URL}/payments`,
+        payload,
+        { withCredentials: true }
+    );
+
+    return unwrap(response);
+};
 // export interface SpecialCharge {
 //     id?: number;
 //     charge_name: string;
